@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Studio Gobo Kontakt — Pošaljite upit za zakup studija ili uslugu fotografisanja. Odgovaramo u roku od 2–4 sata. Novi Sad." />
+
+  <title>Kontakt &amp; Rezervacije — Studio Gobo</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    /* ====================================================
+       KONTAKT.HTML — Page-specific styles
+       ==================================================== */
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ── Page hero ──────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: var(--container-padding);
+      width: 48px;
+      height: 2px;
+      background-color: var(--color-accent);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-8);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      color: var(--color-text-muted);
+    }
+
+    .breadcrumb__link {
+      color: var(--color-text-muted);
+      transition: color var(--duration-base) var(--ease-default);
+    }
+
+    .breadcrumb__link:hover { color: var(--color-accent); }
+    .breadcrumb__sep { opacity: 0.4; }
+
+    /* Response time badge */
+    .response-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-top: var(--space-8);
+      padding: var(--space-3) var(--space-5);
+      background-color: var(--color-bg-card);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      color: var(--color-text-secondary);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .response-badge__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #6aab7a;
+      flex-shrink: 0;
+      /* Pulsiranje */
+      animation: pulse-dot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.55; transform: scale(0.85); }
+    }
+
+
+    /* ================================================================
+       GLAVNI SADRŽAJ — dvo-kolumnski layout
+       ================================================================ */
+    .contact-section {
+      background-color: var(--color-bg-primary);
+      padding-block: var(--space-16) var(--space-24);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-12);
+      align-items: start;
+    }
+
+
+    /* ================================================================
+       LEVA KOLONA — Informacije & Lokacija
+       ================================================================ */
+    .contact-info {}
+
+    /* ── Info kartica ───────────────────────────────────── */
+    .info-card {
+      background-color: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      margin-bottom: var(--space-5);
+    }
+
+    .info-card__title {
+      font-size: var(--text-2xs);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-6);
+    }
+
+    /* Info red sa ikonom */
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+      padding-block: var(--space-4);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row:first-of-type { padding-top: 0; }
+
+    .info-row__icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      background-color: var(--color-accent-subtle);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+      margin-top: 1px;
+    }
+
+    .info-row__icon svg { width: 16px; height: 16px; }
+
+    .info-row__body {}
+
+    .info-row__label {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-1);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .info-row__value {
+      font-size: var(--text-sm);
+      color: var(--color-text-primary);
+      line-height: var(--leading-relaxed);
+    }
+
+    .info-row__value a {
+      color: var(--color-text-primary);
+      transition: color var(--duration-base) var(--ease-default);
+    }
+
+    .info-row__value a:hover { color: var(--color-accent); }
+
+    /* ── Radno vreme kartica ────────────────────────────── */
+    .hours-card {
+      background-color: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      margin-bottom: var(--space-5);
+    }
+
+    .hours-card__title {
+      font-size: var(--text-2xs);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-5);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: var(--space-3);
+      border-bottom: 1px solid var(--color-border-light);
+      gap: var(--space-4);
+    }
+
+    .hours-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .hours-row__day {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .hours-row__time {
+      font-size: var(--text-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+    }
+
+    .hours-row--today .hours-row__day,
+    .hours-row--today .hours-row__time {
+      color: var(--color-accent);
+    }
+
+    .hours-row__today-badge {
+      font-size: var(--text-2xs);
+      background-color: var(--color-accent-subtle);
+      color: var(--color-accent);
+      padding: 2px var(--space-2);
+      border-radius: var(--radius-full);
+      letter-spacing: var(--tracking-wide);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* ── Društvene mreže kartica ─────────────────────────── */
+    .social-card {
+      background-color: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6) var(--space-8);
+      margin-bottom: var(--space-5);
+    }
+
+    .social-card__title {
+      font-size: var(--text-2xs);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-5);
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-md);
+      background-color: var(--color-bg-primary);
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+      text-decoration: none;
+      transition:
+        border-color     var(--duration-base) var(--ease-default),
+        color            var(--duration-base) var(--ease-default),
+        background-color var(--duration-base) var(--ease-default),
+        transform        var(--duration-fast) var(--ease-spring);
+    }
+
+    .social-link:hover {
+      border-color: var(--color-border-accent);
+      color: var(--color-accent);
+      background-color: var(--color-accent-subtle);
+      transform: translateX(3px);
+    }
+
+    .social-link__icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+      transition: background-color var(--duration-base) var(--ease-default);
+    }
+
+    .social-link:hover .social-link__icon {
+      background-color: rgba(101, 94, 85, 0.12);
+    }
+
+    .social-link__icon svg { width: 16px; height: 16px; }
+
+    .social-link__handle {
+      flex: 1;
+    }
+
+    .social-link__name {
+      display: block;
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+      font-size: var(--text-sm);
+      margin-bottom: 1px;
+      transition: color var(--duration-base) var(--ease-default);
+    }
+
+    .social-link:hover .social-link__name { color: var(--color-accent); }
+
+    .social-link__sub {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+
+    .social-link__arrow {
+      width: 14px;
+      height: 14px;
+      color: var(--color-text-muted);
+      flex-shrink: 0;
+      transition:
+        transform var(--duration-base) var(--ease-spring),
+        color     var(--duration-base) var(--ease-default);
+    }
+
+    .social-link:hover .social-link__arrow {
+      transform: translateX(3px);
+      color: var(--color-accent);
+    }
+
+    /* ── Mapa placeholder ───────────────────────────────── */
+    .map-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border-light);
+      position: relative;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #ddd8d0 0%, #cbc5bc 40%, #d5cfc6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Dekorativne linije koje imitiraju ulice */
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 48%, rgba(250,249,246,0.5) 48%, rgba(250,249,246,0.5) 52%, transparent 52%),
+        linear-gradient(0deg,  transparent 38%, rgba(250,249,246,0.5) 38%, rgba(250,249,246,0.5) 42%, transparent 42%),
+        linear-gradient(0deg,  transparent 62%, rgba(250,249,246,0.35) 62%, rgba(250,249,246,0.35) 65%, transparent 65%),
+        linear-gradient(90deg, transparent 22%, rgba(250,249,246,0.35) 22%, rgba(250,249,246,0.35) 25%, transparent 25%);
+    }
+
+    .map-placeholder__pin {
+      width: 44px;
+      height: 44px;
+      background-color: var(--color-accent);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 1;
+    }
+
+    .map-placeholder__pin svg {
+      width: 18px;
+      height: 18px;
+      transform: rotate(45deg);
+      color: var(--color-text-inverse);
+    }
+
+    .map-placeholder__label {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      color: var(--color-text-primary);
+      background-color: var(--color-bg-secondary);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-border-light);
+      position: relative;
+      z-index: 1;
+      font-weight: var(--font-weight-medium);
+    }
+
+    .map-card__footer {
+      padding: var(--space-4) var(--space-5);
+      background-color: var(--color-bg-secondary);
+      border-top: 1px solid var(--color-border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .map-card__address {
+      font-size: var(--text-xs);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-normal);
+    }
+
+    .map-card__directions {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--color-accent);
+      white-space: nowrap;
+      transition: gap var(--duration-base) var(--ease-spring);
+    }
+
+    .map-card__directions:hover { gap: var(--space-3); }
+
+    .map-card__directions svg { width: 12px; height: 12px; }
+
+
+    /* ================================================================
+       DESNA KOLONA — Forma za upit/rezervaciju
+       ================================================================ */
+    .contact-form-wrap {
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-8));
+    }
+
+    .contact-form-card {
+      background-color: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-xl);
+      padding: var(--space-10);
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-form-card__header {
+      margin-bottom: var(--space-8);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .contact-form-card__title {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+      line-height: var(--leading-snug);
+      margin-bottom: var(--space-2);
+    }
+
+    .contact-form-card__subtitle {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+    }
+
+    /* Anchor target — rezervacija i upit */
+    #rezervacija,
+    #upit {
+      scroll-margin-top: calc(var(--nav-height) + var(--space-8));
+    }
+
+    /* Form grid — dva polja u redu */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-5);
+    }
+
+    .form-grid--full { grid-template-columns: 1fr; }
+
+    .contact-form .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    /* Forma koristi klase iz components.css:
+       .form-label, .form-input, .form-select, .form-textarea */
+
+    /* Pojačana focus animacija za ovu stranicu */
+    .contact-form .form-input:focus,
+    .contact-form .form-select:focus,
+    .contact-form .form-textarea:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px var(--color-accent-subtle);
+      outline: none;
+    }
+
+    /* Tip upita — obojeni radio gumbi */
+    .inquiry-type {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+      margin-bottom: var(--space-1);
+    }
+
+    .inquiry-option {
+      display: none; /* skriven nativni radio */
+    }
+
+    .inquiry-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-5);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background-color: var(--color-bg-primary);
+      cursor: pointer;
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      transition:
+        border-color     var(--duration-base) var(--ease-default),
+        color            var(--duration-base) var(--ease-default),
+        background-color var(--duration-base) var(--ease-default);
+      user-select: none;
+    }
+
+    .inquiry-label__dot {
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 50%;
+      flex-shrink: 0;
+      position: relative;
+      transition: border-color var(--duration-base) var(--ease-default);
+    }
+
+    .inquiry-label__dot::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      opacity: 0;
+      transform: scale(0);
+      transition:
+        opacity   var(--duration-base) var(--ease-spring),
+        transform var(--duration-base) var(--ease-spring);
+    }
+
+    .inquiry-option:checked + .inquiry-label {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      background-color: var(--color-accent-subtle);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .inquiry-option:checked + .inquiry-label .inquiry-label__dot {
+      border-color: var(--color-accent);
+    }
+
+    .inquiry-option:checked + .inquiry-label .inquiry-label__dot::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Forma spacer između grupa */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      margin-bottom: var(--space-8);
+    }
+
+    /* Submit dugme */
+    .form-submit {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      padding: var(--space-5) var(--space-8);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      background-color: var(--color-accent);
+      color: var(--color-text-inverse);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition:
+        background-color var(--duration-base) var(--ease-editorial),
+        transform        var(--duration-fast) var(--ease-default),
+        box-shadow       var(--duration-base) var(--ease-default);
+    }
+
+    .form-submit:hover {
+      background-color: var(--color-accent-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-submit:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .form-submit svg {
+      width: 16px;
+      height: 16px;
+      transition: transform var(--duration-base) var(--ease-spring);
+    }
+
+    .form-submit:hover svg { transform: translateX(4px); }
+
+    /* Forma privacy napomena */
+    .form-privacy {
+      text-align: center;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      margin-top: var(--space-4);
+      line-height: var(--leading-relaxed);
+    }
+
+    .form-privacy a {
+      color: var(--color-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Success state (JS toggleuje) */
+    .form-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-12) var(--space-8);
+      gap: var(--space-4);
+    }
+
+    .form-success--visible { display: flex; }
+
+    .form-success__icon {
+      width: 56px;
+      height: 56px;
+      background-color: var(--color-accent-subtle);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+      margin-bottom: var(--space-2);
+    }
+
+    .form-success__icon svg { width: 26px; height: 26px; }
+
+    .form-success__title {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+    }
+
+    .form-success__text {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+      max-width: 340px;
+    }
+
+    .form-success__back {
+      margin-top: var(--space-4);
+    }
+
+
+    /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-10);
+      }
+
+      .contact-form-wrap {
+        position: static;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .inquiry-type {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .contact-form-card {
+        padding: var(--space-7);
+        border-radius: var(--radius-lg);
+      }
+
+      .inquiry-type {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================================
+       NAVIGATION
+       ================================================================ -->
+  <header class="nav nav--solid" id="main-nav" role="banner">
+    <div class="container">
+      <div class="nav__inner">
+
+        <a href="index.html" class="nav__logo" aria-label="Studio Gobo — Naslovna strana">
+          <span class="nav__logo-name">Studio Gobo</span>
+          <span class="nav__logo-tagline">Foto &amp; Video Studio</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Glavna navigacija">
+          <a href="index.html"     class="nav__link">Početna</a>
+          <a href="oprema.html"    class="nav__link">Prostor &amp; Oprema</a>
+          <a href="panorama.html"  class="nav__link">Panorama</a>
+          <a href="portfolio.html" class="nav__link">Portfolio</a>
+          <a href="price.html"     class="nav__link">Cenovnik</a>
+          <a href="feedback.html"  class="nav__link">Utisci</a>
+          <a href="kontakt.html"   class="nav__link nav__link--active" aria-current="page">Kontakt</a>
+          <a href="kontakt.html#rezervacija" class="btn btn--nav nav__cta">Rezerviši Studio</a>
+        </nav>
+
+        <button class="nav__toggle" id="nav-toggle" aria-label="Otvori meni" aria-expanded="false">
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+
+  <main id="main-content">
+
+    <!-- ================================================================
+         PAGE HERO
+         ================================================================ -->
+    <section class="page-hero" aria-labelledby="kontakt-page-title">
+      <div class="container">
+
+        <nav class="breadcrumb" aria-label="Putanja">
+          <a href="index.html" class="breadcrumb__link">Početna</a>
+          <span class="breadcrumb__sep" aria-hidden="true">›</span>
+          <span>Kontakt</span>
+        </nav>
+
+        <p class="page-hero__label">Javite Nam Se</p>
+
+        <h1 class="page-hero__title" id="kontakt-page-title">
+          Kontakt &amp; Rezervacije
+        </h1>
+
+        <p class="page-hero__subtitle">
+          Svaki projekat počinje razgovorom. Pošaljite nam upit —
+          odgovaramo u roku od 2–4 radna sata i zajedno
+          pronalazimo termin koji odgovara vašem projektu.
+        </p>
+
+        <!-- Live status badge -->
+        <div class="response-badge" aria-label="Prosečno vreme odgovora">
+          <span class="response-badge__dot" aria-hidden="true"></span>
+          Prosečno vreme odgovora: 2–4 sata radnim danom
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         KONTAKT SADRŽAJ
+         ================================================================ -->
+    <section class="contact-section" id="rezervacija" aria-label="Kontakt informacije i forma">
+      <div class="container">
+        <div class="contact-layout">
+
+
+          <!-- ──────────────────────────────────────────────
+               LEVA KOLONA — Informacije & Lokacija
+               ────────────────────────────────────────────── -->
+          <aside class="contact-info" aria-label="Kontakt informacije">
+
+            <!-- Adresa, telefon, email -->
+            <div class="info-card" data-reveal>
+              <p class="info-card__title">Kontakt Podaci</p>
+
+              <!-- Adresa -->
+              <div class="info-row">
+                <div class="info-row__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div class="info-row__body">
+                  <p class="info-row__label">Adresa</p>
+                  <address class="info-row__value">
+                    Ulica Studenskih brigada 12<br />
+                    21000 Novi Sad, Srbija
+                  </address>
+                </div>
+              </div>
+
+              <!-- Telefon -->
+              <div class="info-row">
+                <div class="info-row__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 13 19.79 19.79 0 0 1 1 4.18 2 2 0 0 1 2.96 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div class="info-row__body">
+                  <p class="info-row__label">Telefon</p>
+                  <p class="info-row__value">
+                    <a href="tel:+38121000000">+381 21 000 000</a><br />
+                    <a href="tel:+381600000000" style="color:var(--color-text-muted); font-size:var(--text-xs);">+381 60 000 0000 (viber/whatsapp)</a>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="info-row">
+                <div class="info-row__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                </div>
+                <div class="info-row__body">
+                  <p class="info-row__label">Email</p>
+                  <p class="info-row__value">
+                    <a href="mailto:info@studiogobo.rs">info@studiogobo.rs</a><br />
+                    <a href="mailto:rezervacije@studiogobo.rs" style="color:var(--color-text-muted); font-size:var(--text-xs);">rezervacije@studiogobo.rs</a>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Parking -->
+              <div class="info-row">
+                <div class="info-row__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                    <path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>
+                  </svg>
+                </div>
+                <div class="info-row__body">
+                  <p class="info-row__label">Parking</p>
+                  <p class="info-row__value">
+                    4 besplatna mesta ispred ulaza.<br />
+                    <span style="color:var(--color-text-muted); font-size:var(--text-xs);">Dodatno parkiranje u ulici — besplatno.</span>
+                  </p>
+                </div>
+              </div>
+
+            </div><!-- /info-card -->
+
+
+            <!-- Radno vreme -->
+            <div class="hours-card" data-reveal>
+              <p class="hours-card__title">Radno Vreme</p>
+
+              <dl>
+                <div class="hours-row" id="hours-mon-fri">
+                  <dt class="hours-row__day">Ponedeljak – Petak</dt>
+                  <dd class="hours-row__time">08:00 – 22:00</dd>
+                </div>
+                <div class="hours-row" id="hours-sat">
+                  <dt class="hours-row__day">Subota</dt>
+                  <dd class="hours-row__time">09:00 – 20:00</dd>
+                </div>
+                <div class="hours-row" id="hours-sun">
+                  <dt class="hours-row__day">Nedjelja</dt>
+                  <dd class="hours-row__time" style="color:var(--color-text-muted);">Po dogovoru</dd>
+                </div>
+                <div class="hours-row">
+                  <dt class="hours-row__day">Praznici</dt>
+                  <dd class="hours-row__time" style="color:var(--color-text-muted);">Po dogovoru</dd>
+                </div>
+              </dl>
+            </div><!-- /hours-card -->
+
+
+            <!-- Društvene mreže -->
+            <div class="social-card" data-reveal>
+              <p class="social-card__title">Pratite Nas</p>
+
+              <div class="social-links">
+
+                <a href="https://instagram.com/studiogobo" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Studio Gobo na Instagramu">
+                  <span class="social-link__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <rect x="2" y="2" width="20" height="20" rx="5"/>
+                      <circle cx="12" cy="12" r="5"/>
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                    </svg>
+                  </span>
+                  <span class="social-link__handle">
+                    <span class="social-link__name">Instagram</span>
+                    <span class="social-link__sub">@studiogobo</span>
+                  </span>
+                  <svg class="social-link__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+
+                <a href="https://facebook.com/studiogobo" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Studio Gobo na Facebooku">
+                  <span class="social-link__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                    </svg>
+                  </span>
+                  <span class="social-link__handle">
+                    <span class="social-link__name">Facebook</span>
+                    <span class="social-link__sub">Studio Gobo Novi Sad</span>
+                  </span>
+                  <svg class="social-link__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+
+                <a href="https://linkedin.com/company/studiogobo" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Studio Gobo na LinkedInu">
+                  <span class="social-link__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                      <rect x="2" y="9" width="4" height="12"/>
+                      <circle cx="4" cy="4" r="2"/>
+                    </svg>
+                  </span>
+                  <span class="social-link__handle">
+                    <span class="social-link__name">LinkedIn</span>
+                    <span class="social-link__sub">Studio Gobo</span>
+                  </span>
+                  <svg class="social-link__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+
+                <a href="https://tiktok.com/@studiogobo" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Studio Gobo na TikToku">
+                  <span class="social-link__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                    </svg>
+                  </span>
+                  <span class="social-link__handle">
+                    <span class="social-link__name">TikTok</span>
+                    <span class="social-link__sub">@studiogobo</span>
+                  </span>
+                  <svg class="social-link__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+
+              </div>
+            </div><!-- /social-card -->
+
+
+            <!-- Mapa placeholder -->
+            <div class="map-card" data-reveal>
+              <!--
+                Za pravu Google Maps integraciju, zameni .map-placeholder
+                sa iframe-om. Primer:
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!..."
+                  width="100%" height="280"
+                  style="border:0; display:block;"
+                  allowfullscreen
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Studio Gobo lokacija na mapi"
+                ></iframe>
+              -->
+              <div class="map-placeholder" role="img" aria-label="Mapa lokacije Studio Gobo — Ulica Studenskih brigada 12, Novi Sad">
+                <div class="map-placeholder__pin" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                    <circle cx="12" cy="9" r="2.5" fill="currentColor" stroke="none"/>
+                  </svg>
+                </div>
+                <span class="map-placeholder__label">Studio Gobo, Novi Sad</span>
+              </div>
+              <div class="map-card__footer">
+                <p class="map-card__address">
+                  Ul. Studenskih brigada 12<br />21000 Novi Sad
+                </p>
+                <a
+                  href="https://maps.google.com/?q=Ulica+Studenskih+brigada+12,+Novi+Sad"
+                  class="map-card__directions"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Otvori pravac u Google Maps"
+                >
+                  Pravac
+                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M1.5 6h9M7 2.5l3.5 3.5L7 9.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div><!-- /map-card -->
+
+          </aside><!-- /contact-info -->
+
+
+          <!-- ──────────────────────────────────────────────
+               DESNA KOLONA — Forma
+               id="upit" je anchor target sa price.html
+               ────────────────────────────────────────────── -->
+          <div class="contact-form-wrap" id="upit">
+            <div class="contact-form-card" data-reveal>
+
+              <div class="contact-form-card__header">
+                <h2 class="contact-form-card__title">Pošaljite Upit</h2>
+                <p class="contact-form-card__subtitle">
+                  Ispunite formu i odgovorićemo što pre —
+                  obično u roku od 2–4 sata radnim danom.
+                </p>
+              </div>
+
+              <!-- Forma — nema action jer je statički sajt.
+                   Poveži sa Formspree, Netlify Forms ili sličnim servisom. -->
+              <form
+                class="contact-form"
+                id="contact-form"
+                novalidate
+                aria-label="Forma za kontakt i rezervaciju"
+              >
+
+                <div class="form-stack">
+
+                  <!-- Tip upita — custom radio -->
+                  <fieldset style="border:none; padding:0; margin:0;">
+                    <legend class="form-label" style="margin-bottom:var(--space-3);">
+                      Tip upita <span aria-hidden="true" style="color:var(--color-accent);">*</span>
+                    </legend>
+                    <div class="inquiry-type">
+                      <input
+                        type="radio"
+                        class="inquiry-option"
+                        name="tip_upita"
+                        id="tip-zakup"
+                        value="zakup-studija"
+                        checked
+                      />
+                      <label class="inquiry-label" for="tip-zakup">
+                        <span class="inquiry-label__dot" aria-hidden="true"></span>
+                        Zakup studija
+                      </label>
+
+                      <input
+                        type="radio"
+                        class="inquiry-option"
+                        name="tip_upita"
+                        id="tip-usluga"
+                        value="usluga-fotografisanja"
+                      />
+                      <label class="inquiry-label" for="tip-usluga">
+                        <span class="inquiry-label__dot" aria-hidden="true"></span>
+                        Usluga fotografisanja
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <!-- Ime i prezime + Email -->
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="ime">
+                        Ime i prezime <span aria-hidden="true" style="color:var(--color-accent);">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        class="form-input"
+                        id="ime"
+                        name="ime"
+                        placeholder="Marija Nikolić"
+                        autocomplete="name"
+                        required
+                        aria-required="true"
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="email">
+                        Email adresa <span aria-hidden="true" style="color:var(--color-accent);">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        class="form-input"
+                        id="email"
+                        name="email"
+                        placeholder="marija@email.com"
+                        autocomplete="email"
+                        required
+                        aria-required="true"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Telefon + Željeni datum -->
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="telefon">Telefon</label>
+                      <input
+                        type="tel"
+                        class="form-input"
+                        id="telefon"
+                        name="telefon"
+                        placeholder="+381 60 000 0000"
+                        autocomplete="tel"
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="datum">
+                        Željeni datum <span aria-hidden="true" style="color:var(--color-accent);">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        class="form-input"
+                        id="datum"
+                        name="datum"
+                        required
+                        aria-required="true"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Trajanje / Paket -->
+                  <div class="form-group">
+                    <label class="form-label" for="paket">Paket / Trajanje</label>
+                    <select class="form-select" id="paket" name="paket">
+                      <option value="" disabled selected>Izaberite paket...</option>
+                      <optgroup label="Zakup studija">
+                        <option value="satno-2h">Satno — 2 sata (7.000 RSD)</option>
+                        <option value="satno-3h">Satno — 3 sata (10.500 RSD)</option>
+                        <option value="pola-dana">Polodnevno — 4 sata (12.000 RSD)</option>
+                        <option value="ceo-dan">Celodnevno — 8 sati (22.000 RSD)</option>
+                        <option value="custom">Prilagođeno trajanje</option>
+                      </optgroup>
+                      <optgroup label="Usluge fotografisanja">
+                        <option value="portret">Portretna fotografija (od 15.000 RSD)</option>
+                        <option value="editorial">Modni editorial (od 45.000 RSD)</option>
+                        <option value="porodica">Porodično / Trudničko (od 20.000 RSD)</option>
+                      </optgroup>
+                    </select>
+                  </div>
+
+                  <!-- Broj osoba -->
+                  <div class="form-group">
+                    <label class="form-label" for="osobe">Broj osoba na setu</label>
+                    <select class="form-select" id="osobe" name="osobe">
+                      <option value="1-2">1–2 osobe</option>
+                      <option value="3-5">3–5 osoba</option>
+                      <option value="6-10">6–10 osoba</option>
+                      <option value="10+">Više od 10 osoba</option>
+                    </select>
+                  </div>
+
+                  <!-- Poruka -->
+                  <div class="form-group">
+                    <label class="form-label" for="poruka">
+                      Poruka &amp; Detalji <span aria-hidden="true" style="color:var(--color-accent);">*</span>
+                    </label>
+                    <textarea
+                      class="form-textarea"
+                      id="poruka"
+                      name="poruka"
+                      rows="5"
+                      placeholder="Opišite projekat — tip fotografija, broj modela, da li vam treba asistent ili šminker, posebni zahtevi..."
+                      required
+                      aria-required="true"
+                    ></textarea>
+                  </div>
+
+                  <!-- Čekboks -->
+                  <div class="form-group">
+                    <label class="form-check">
+                      <input
+                        type="checkbox"
+                        class="form-check__input"
+                        name="saglasnost"
+                        id="saglasnost"
+                        required
+                        aria-required="true"
+                      />
+                      <span class="form-check__label">
+                        Slažem se sa
+                        <a href="#" style="color:var(--color-accent); text-decoration:underline; text-underline-offset:3px;">uslovima korišćenja</a>
+                        i obradom podataka u svrhu odgovora na upit.
+                      </span>
+                    </label>
+                  </div>
+
+                </div><!-- /form-stack -->
+
+                <!-- Submit -->
+                <button type="submit" class="form-submit" id="form-submit">
+                  Pošalji Upit
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+
+                <p class="form-privacy">
+                  Vaši podaci su zaštićeni i neće biti prosleđeni trećim licima.<br />
+                  Pročitajte našu <a href="#">politiku privatnosti</a>.
+                </p>
+
+              </form>
+
+              <!-- Success state — JS toggleuje klasu -->
+              <div class="form-success" id="form-success" aria-live="polite" aria-hidden="true">
+                <div class="form-success__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <h3 class="form-success__title">Upit je poslat!</h3>
+                <p class="form-success__text">
+                  Hvala vam na upitu. Odgovorićemo na vašu email adresu
+                  u roku od 2–4 radna sata s potvrdom dostupnosti termina.
+                </p>
+                <div class="form-success__back">
+                  <button
+                    class="btn btn--outline btn--sm"
+                    id="form-reset-btn"
+                    aria-label="Pošalji novi upit"
+                  >
+                    Pošalji novi upit
+                  </button>
+                </div>
+              </div>
+
+            </div><!-- /contact-form-card -->
+          </div><!-- /contact-form-wrap -->
+
+
+        </div><!-- /contact-layout -->
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer__main">
+
+        <div class="footer__brand">
+          <p class="footer__logo">Studio Gobo</p>
+          <p class="footer__tagline">
+            Profesionalni foto i video studio u Novom Sadu.
+            Vaše vizije, naš prostor — zajedno stvaramo nešto posebno.
+          </p>
+          <nav class="footer__social" aria-label="Društvene mreže">
+            <a href="https://instagram.com/studiogobo" class="footer__social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="https://facebook.com/studiogobo" class="footer__social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a href="https://linkedin.com/company/studiogobo" class="footer__social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </nav>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__col-title">Navigacija</h3>
+          <nav class="footer__links" aria-label="Footer navigacija">
+            <a href="index.html"     class="footer__link">Početna</a>
+            <a href="oprema.html"    class="footer__link">Prostor &amp; Oprema</a>
+            <a href="panorama.html"  class="footer__link">Virtualna Panorama</a>
+            <a href="portfolio.html" class="footer__link">Portfolio</a>
+            <a href="price.html"     class="footer__link">Cenovnik</a>
+            <a href="feedback.html"  class="footer__link">Utisci</a>
+            <a href="kontakt.html"   class="footer__link">Kontakt &amp; Rezervacija</a>
+          </nav>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__col-title">Radno vreme</h3>
+          <dl class="footer__hours">
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Pon – Pet</dt>
+              <dd>08:00 – 22:00</dd>
+            </div>
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Subota</dt>
+              <dd>09:00 – 20:00</dd>
+            </div>
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Nedjelja</dt>
+              <dd>Po dogovoru</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__col-title">Kontakt</h3>
+          <address class="footer__address">
+            Ulica Studenskih brigada 12<br />
+            21000 Novi Sad, Srbija<br /><br />
+            <a href="tel:+38121000000" class="footer__link">+381 21 000 000</a><br />
+            <a href="mailto:info@studiogobo.rs" class="footer__link">info@studiogobo.rs</a>
+          </address>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">
+          &copy; <span id="current-year"></span> Studio Gobo. Sva prava zadržana.
+        </p>
+        <nav class="footer__bottom-links" aria-label="Pravne stranice">
+          <a href="#" class="footer__bottom-link">Politika privatnosti</a>
+          <a href="#" class="footer__bottom-link">Uslovi korišćenja</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       JAVASCRIPT
+       ================================================================ -->
+  <script src="js/main.js"></script>
+  <script>
+    /* ================================================================
+       KONTAKT.HTML — Page-specific JavaScript
+       ================================================================ */
+
+    /* ── 1. Iscrtaj "danas" u radnom vremenu ────────────────────── */
+    (function highlightToday() {
+      const day = new Date().getDay(); // 0=ned, 1=pon...6=sub
+      const rowId =
+        (day >= 1 && day <= 5) ? 'hours-mon-fri' :
+        (day === 6)             ? 'hours-sat'     :
+                                  'hours-sun';
+
+      const row = document.getElementById(rowId);
+      if (!row) return;
+
+      row.classList.add('hours-row--today');
+
+      // Dodaj "Danas" badge
+      const badge = document.createElement('span');
+      badge.className = 'hours-row__today-badge';
+      badge.textContent = 'Danas';
+      badge.setAttribute('aria-label', 'Danas je radni dan');
+      row.querySelector('.hours-row__day').appendChild(document.createTextNode('\u00A0'));
+      row.querySelector('.hours-row__day').appendChild(badge);
+    })();
+
+
+    /* ── 2. Postavi min datum na date picker (danas) ────────────── */
+    (function setMinDate() {
+      const datumInput = document.getElementById('datum');
+      if (!datumInput) return;
+
+      const today = new Date();
+      // Pomeri na sutra kao minimalni termin
+      today.setDate(today.getDate() + 1);
+      const yyyy = today.getFullYear();
+      const mm   = String(today.getMonth() + 1).padStart(2, '0');
+      const dd   = String(today.getDate()).padStart(2, '0');
+      datumInput.min = `${yyyy}-${mm}-${dd}`;
+    })();
+
+
+    /* ── 3. Sync tip upita radio → select paket ─────────────────── */
+    (function syncTipUpita() {
+      const radios  = document.querySelectorAll('.inquiry-option');
+      const select  = document.getElementById('paket');
+      if (!radios.length || !select) return;
+
+      radios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          const isZakup = radio.value === 'zakup-studija';
+          // Skroluj do odgovarajuće optgroup vizuelno u select-u
+          select.value = '';
+          // Fokusiraj select radi UX-a
+          select.focus({ preventScroll: true });
+          select.blur();
+        });
+      });
+    })();
+
+
+    /* ── 4. Forma submit — demo handler ─────────────────────────── */
+    /*
+       Za produkciju: povežite sa Formspree (action="https://formspree.io/f/xxx"),
+       Netlify Forms (data-netlify="true"), ili sopstvenim API endpointom.
+       Ovaj handler samo simulira slanje i prikazuje success state.
+    */
+    (function initContactForm() {
+      const form       = document.getElementById('contact-form');
+      const successEl  = document.getElementById('form-success');
+      const resetBtn   = document.getElementById('form-reset-btn');
+      const submitBtn  = document.getElementById('form-submit');
+      if (!form || !successEl) return;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Osnovna klijentska validacija
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        // Loading stanje
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.7';
+        submitBtn.textContent = 'Slanje...';
+
+        // Simulacija slanja (zameni sa pravim fetch pozivom)
+        await new Promise(resolve => setTimeout(resolve, 1200));
+
+        // Prikaži success
+        form.style.display = 'none';
+        successEl.classList.add('form-success--visible');
+        successEl.removeAttribute('aria-hidden');
+        successEl.setAttribute('tabindex', '-1');
+        successEl.focus();
+
+        // Toast potvrda
+        if (window.StudioGobo && window.StudioGobo.toast) {
+          window.StudioGobo.toast('Upit je uspešno poslat!', 'success');
+        }
+      });
+
+      // Reset forme
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          form.style.display = '';
+          successEl.classList.remove('form-success--visible');
+          successEl.setAttribute('aria-hidden', 'true');
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '';
+          submitBtn.innerHTML = `Pošalji Upit <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+          // Fokusiraj prvo polje
+          document.getElementById('ime')?.focus();
+        });
+      }
+    })();
+
+
+    /* ── 5. Scroll anchor za #rezervacija u header-u ────────────── */
+    /*
+       main.js već dodaje scroll-margin-top via CSS, ali ovo
+       osigurava da anchor u URL-u (#rezervacija, #upit)
+       ne bude pokriven fiksnom navigacijom.
+    */
+    (function handleAnchorScroll() {
+      if (window.location.hash) {
+        const target = document.querySelector(window.location.hash);
+        if (target) {
+          setTimeout(() => {
+            const navH = parseInt(
+              getComputedStyle(document.documentElement)
+                .getPropertyValue('--nav-height') || '80',
+              10
+            );
+            const top = target.getBoundingClientRect().top + window.scrollY - navH - 32;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }, 100);
+        }
+      }
+    })();
+
+  </script>
+
+</body>
+</html>

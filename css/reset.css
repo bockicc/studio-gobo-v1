@@ -1,0 +1,126 @@
+/* ============================================================
+   STUDIO GOBO — CSS Reset
+   reset.css
+   Moderan, minimalistički reset baziran na Josh Comeau pristupu
+   ============================================================ */
+
+/* ── Box model ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ── Margins ────────────────────────────────────────────────── */
+* {
+  margin: 0;
+}
+
+/* ── Body defaults ──────────────────────────────────────────── */
+html, body {
+  height: 100%;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Media defaults ─────────────────────────────────────────── */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Form elements inherit fonts ────────────────────────────── */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* ── Avoid text overflow ────────────────────────────────────── */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* ── Lists ──────────────────────────────────────────────────── */
+ul, ol {
+  list-style: none;
+  padding: 0;
+}
+
+/* ── Links ──────────────────────────────────────────────────── */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ── Address ────────────────────────────────────────────────── */
+address {
+  font-style: normal;
+}
+
+/* ── Blockquote ─────────────────────────────────────────────── */
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Tables ─────────────────────────────────────────────────── */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* ── Horizontal rule ────────────────────────────────────────── */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ── Root stacking context ──────────────────────────────────── */
+#root, #__next {
+  isolation: isolate;
+}
+
+/* ── Scroll behavior ────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Focus styles — accessibility ───────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Selection color ────────────────────────────────────────── */
+::selection {
+  background-color: rgba(101, 94, 85, 0.2);
+  color: var(--color-text-primary);
+}

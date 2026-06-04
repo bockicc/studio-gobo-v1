@@ -1,0 +1,171 @@
+/* ============================================================
+   STUDIO GOBO — Design Tokens & CSS Custom Properties
+   variables.css
+   ============================================================ */
+
+/* ─── Google Fonts Import ─────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ─── Root Variables ──────────────────────────────────────── */
+:root {
+
+  /* ── Color Palette ──────────────────────────────────────── */
+
+  /* Backgrounds */
+  --color-bg-primary:       #EAE6DF;   /* Prigušena sivo-bež / boja peska */
+  --color-bg-secondary:     #FAF9F6;   /* Svetla krem boja slonovače      */
+  --color-bg-dark:          #1E1B18;   /* Tamna baza za kontrasne sekcije */
+  --color-bg-card:          #F2EFE9;   /* Fina nijansa za kartice         */
+
+  /* Text */
+  --color-text-primary:     #232120;   /* Duboka ugalj-grafitna            */
+  --color-text-secondary:   #5A5652;   /* Mekša siva za opise              */
+  --color-text-muted:       #8C8782;   /* Blijeda za metapodatke           */
+  --color-text-inverse:     #FAF9F6;   /* Tekst na tamnim pozadinama       */
+  --color-text-on-dark:     #D6CFC5;   /* Svetliji tekst na tamnoj bazi    */
+
+  /* Accent */
+  --color-accent:           #655E55;   /* Bronzano-smeđa — primarna akcija */
+  --color-accent-light:     #877D72;   /* Svetlija varijanta akcenta        */
+  --color-accent-dark:      #4A4440;   /* Tamnija varijanta akcenta         */
+  --color-accent-subtle:    rgba(101, 94, 85, 0.08); /* Providna akcentna  */
+
+  /* Border / Dividers */
+  --color-border:           rgba(35, 33, 32, 0.12);
+  --color-border-light:     rgba(35, 33, 32, 0.06);
+  --color-border-accent:    rgba(101, 94, 85, 0.3);
+
+  /* Overlay */
+  --color-overlay-light:    rgba(234, 230, 223, 0.85);
+  --color-overlay-dark:     rgba(30, 27, 24, 0.65);
+
+
+  /* ── Typography ─────────────────────────────────────────── */
+
+  --font-serif:     'Cormorant Garamond', 'Georgia', serif;
+  --font-sans:      'Inter', 'Helvetica Neue', sans-serif;
+
+  /* Scale — Desktop */
+  --text-2xs:   0.625rem;   /*  10px */
+  --text-xs:    0.75rem;    /*  12px */
+  --text-sm:    0.875rem;   /*  14px */
+  --text-base:  1rem;       /*  16px */
+  --text-md:    1.125rem;   /*  18px */
+  --text-lg:    1.25rem;    /*  20px */
+  --text-xl:    1.5rem;     /*  24px */
+  --text-2xl:   2rem;       /*  32px */
+  --text-3xl:   2.75rem;    /*  44px */
+  --text-4xl:   3.75rem;    /*  60px */
+  --text-5xl:   5rem;       /*  80px */
+  --text-6xl:   7rem;       /* 112px */
+
+  /* Weight */
+  --font-weight-light:    300;
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+
+  /* Line-height */
+  --leading-tight:    1.1;
+  --leading-snug:     1.3;
+  --leading-normal:   1.6;
+  --leading-relaxed:  1.75;
+
+  /* Letter-spacing */
+  --tracking-wide:    0.06em;
+  --tracking-wider:   0.12em;
+  --tracking-widest:  0.2em;
+
+
+  /* ── Spacing Scale ──────────────────────────────────────── */
+
+  --space-1:    0.25rem;    /*  4px */
+  --space-2:    0.5rem;     /*  8px */
+  --space-3:    0.75rem;    /* 12px */
+  --space-4:    1rem;       /* 16px */
+  --space-5:    1.25rem;    /* 20px */
+  --space-6:    1.5rem;     /* 24px */
+  --space-8:    2rem;       /* 32px */
+  --space-10:   2.5rem;     /* 40px */
+  --space-12:   3rem;       /* 48px */
+  --space-16:   4rem;       /* 64px */
+  --space-20:   5rem;       /* 80px */
+  --space-24:   6rem;       /* 96px */
+  --space-32:   8rem;       /* 128px */
+  --space-40:   10rem;      /* 160px */
+
+
+  /* ── Layout ─────────────────────────────────────────────── */
+
+  --container-max:      1280px;
+  --container-narrow:   900px;
+  --container-wide:     1440px;
+  --container-padding:  var(--space-6);
+
+  --nav-height:         5rem; /* 80px */
+
+
+  /* ── Border Radius ──────────────────────────────────────── */
+
+  --radius-sm:    2px;
+  --radius-md:    4px;
+  --radius-lg:    8px;
+  --radius-xl:    16px;
+  --radius-full:  9999px;
+
+
+  /* ── Shadows ────────────────────────────────────────────── */
+
+  --shadow-xs:  0 1px 3px rgba(35, 33, 32, 0.06);
+  --shadow-sm:  0 2px 8px rgba(35, 33, 32, 0.08);
+  --shadow-md:  0 6px 24px rgba(35, 33, 32, 0.10);
+  --shadow-lg:  0 16px 48px rgba(35, 33, 32, 0.12);
+  --shadow-xl:  0 32px 80px rgba(35, 33, 32, 0.14);
+
+
+  /* ── Transitions ────────────────────────────────────────── */
+
+  --ease-default:   cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in:        cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:       cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-editorial: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --duration-fast:    150ms;
+  --duration-base:    280ms;
+  --duration-slow:    500ms;
+  --duration-slower:  800ms;
+
+  /* ── Z-index ────────────────────────────────────────────── */
+
+  --z-below:    -1;
+  --z-base:      0;
+  --z-above:     10;
+  --z-dropdown:  100;
+  --z-sticky:    200;
+  --z-overlay:   300;
+  --z-modal:     400;
+  --z-toast:     500;
+}
+
+/* ─── Responsive Fluid Scaling ─────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --text-6xl:   4.5rem;
+    --text-5xl:   3.5rem;
+    --text-4xl:   2.75rem;
+    --text-3xl:   2.25rem;
+    --container-padding: var(--space-5);
+    --nav-height: 4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --text-6xl:   3rem;
+    --text-5xl:   2.5rem;
+    --text-4xl:   2rem;
+    --text-3xl:   1.75rem;
+    --container-padding: var(--space-4);
+  }
+}

@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio Studio Gobo — Pogledajte modne editorijale, portretne sesije, produkt fotografije i enterijer snimke nastale u našem profesionalnom foto studiju u Novom Sadu." />
+
+  <title>Portfolio — Studio Gobo</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    /* ====================================================
+       PORTFOLIO.HTML — Page-specific styles
+       ==================================================== */
+
+    /* ── Page hero override ─────────────────────────────── */
+    /*
+       .page-hero iz layout.css se koristi direktno.
+       Ovde samo dodajemo dekorativni akcenat liniju.
+    */
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Dekorativna tanka linija pri dnu hero-a */
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: var(--container-padding);
+      width: 48px;
+      height: 2px;
+      background-color: var(--color-accent);
+    }
+
+    .page-hero__meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .page-hero__stat {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2);
+    }
+
+    .page-hero__stat-value {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-primary);
+      line-height: 1;
+    }
+
+    .page-hero__stat-label {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .page-hero__stat-sep {
+      width: 1px;
+      height: 28px;
+      background-color: var(--color-border);
+    }
+
+
+    /* ── Filter bar ─────────────────────────────────────── */
+    .filter-bar {
+      background-color: var(--color-bg-secondary);
+      border-bottom: 1px solid var(--color-border-light);
+      padding-block: var(--space-5);
+      position: sticky;
+      top: var(--nav-height);
+      z-index: var(--z-above);
+      transition: box-shadow var(--duration-base) var(--ease-default);
+    }
+
+    .filter-bar--shadowed {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-bar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+    }
+
+    .filter-bar__count {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      color: var(--color-text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .filter-bar__count strong {
+      color: var(--color-text-primary);
+      font-weight: var(--font-weight-medium);
+    }
+
+
+    /* ── Portfolio grid section ─────────────────────────── */
+    .portfolio-section {
+      background-color: var(--color-bg-primary);
+      padding-block: var(--space-16) var(--space-24);
+    }
+
+    /*
+       Masonry grid — CSS columns pristup.
+       layout.css definiše .masonry i .masonry__item.
+       Ovde proširujemo za portfolio-specifične potrebe.
+    */
+    .portfolio-masonry {
+      columns: 3;
+      column-gap: var(--space-5);
+    }
+
+    .portfolio-item {
+      break-inside: avoid;
+      margin-bottom: var(--space-5);
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--color-bg-card);
+      cursor: pointer;
+
+      /* Filter transition */
+      transition:
+        opacity   0.4s var(--ease-editorial),
+        transform 0.4s var(--ease-editorial);
+    }
+
+    /* Filtered-out state (JS dodaje ovu klasu) */
+    .portfolio-item--hidden {
+      opacity: 0;
+      transform: scale(0.96);
+      pointer-events: none;
+    }
+
+    /* Aspect ratio varijante — daju vizuelni ritam gridu */
+    .portfolio-item--tall   .portfolio-item__img { aspect-ratio: 2 / 3; }
+    .portfolio-item--wide   .portfolio-item__img { aspect-ratio: 3 / 2; }
+    .portfolio-item--square .portfolio-item__img { aspect-ratio: 1 / 1; }
+    .portfolio-item--std    .portfolio-item__img { aspect-ratio: 4 / 5; }
+
+    .portfolio-item__img {
+      width: 100%;
+      overflow: hidden;
+      display: block;
+    }
+
+    .portfolio-item__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform var(--duration-slower) var(--ease-editorial);
+    }
+
+    .portfolio-item:hover .portfolio-item__img img {
+      transform: scale(1.05);
+    }
+
+    /* Hover overlay sa info */
+    .portfolio-item__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(30, 27, 24, 0.82) 0%,
+        rgba(30, 27, 24, 0.20) 55%,
+        transparent 100%
+      );
+      opacity: 0;
+      transition: opacity var(--duration-base) var(--ease-default);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--space-6);
+      gap: var(--space-2);
+    }
+
+    .portfolio-item:hover .portfolio-item__overlay {
+      opacity: 1;
+    }
+
+    .portfolio-item__category {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-accent-light);
+      font-weight: var(--font-weight-medium);
+      transform: translateY(6px);
+      transition: transform var(--duration-base) var(--ease-editorial);
+    }
+
+    .portfolio-item__title {
+      font-family: var(--font-serif);
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-inverse);
+      line-height: var(--leading-snug);
+      transform: translateY(6px);
+      transition: transform var(--duration-base) var(--ease-editorial) 40ms;
+    }
+
+    .portfolio-item:hover .portfolio-item__category,
+    .portfolio-item:hover .portfolio-item__title {
+      transform: translateY(0);
+    }
+
+    /* Expand icon */
+    .portfolio-item__expand {
+      position: absolute;
+      top: var(--space-4);
+      right: var(--space-4);
+      width: 32px;
+      height: 32px;
+      background-color: rgba(250,249,246,0.12);
+      backdrop-filter: blur(4px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-inverse);
+      opacity: 0;
+      transform: scale(0.8);
+      transition:
+        opacity   var(--duration-base) var(--ease-default),
+        transform var(--duration-base) var(--ease-spring);
+    }
+
+    .portfolio-item:hover .portfolio-item__expand {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .portfolio-item__expand svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Placeholder u boji kada nema slike */
+    .portfolio-item__placeholder {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--color-bg-card) 0%, #d8d3ca 100%);
+    }
+
+    .portfolio-item__placeholder-text {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      padding: var(--space-8);
+      text-align: center;
+    }
+
+    /* Nijanse pozadine za placeholder varijante (vizuelni ritam) */
+    .portfolio-item:nth-child(3n+1) .portfolio-item__placeholder { background: linear-gradient(135deg, #e4dfd8 0%, #cec8bf 100%); }
+    .portfolio-item:nth-child(3n+2) .portfolio-item__placeholder { background: linear-gradient(135deg, #dbd5cc 0%, #c8c2b8 100%); }
+    .portfolio-item:nth-child(3n+3) .portfolio-item__placeholder { background: linear-gradient(135deg, #e8e3dc 0%, #d5cfc6 100%); }
+
+
+    /* ── Lightbox ───────────────────────────────────────── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-modal);
+      background-color: rgba(18, 16, 14, 0.94);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-8);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duration-base) var(--ease-default);
+    }
+
+    .lightbox--open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lightbox__inner {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      transform: scale(0.95);
+      transition: transform var(--duration-base) var(--ease-spring);
+    }
+
+    .lightbox--open .lightbox__inner {
+      transform: scale(1);
+    }
+
+    .lightbox__img-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--color-bg-dark);
+    }
+
+    .lightbox__img-wrap img {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox__placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2a2522 0%, #1e1b18 100%);
+    }
+
+    .lightbox__placeholder-text {
+      font-size: var(--text-sm);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: rgba(250,249,246,0.25);
+    }
+
+    .lightbox__caption {
+      padding: var(--space-5) var(--space-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
+
+    .lightbox__caption-text {}
+
+    .lightbox__caption-category {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-accent-light);
+      margin-bottom: var(--space-1);
+    }
+
+    .lightbox__caption-title {
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-inverse);
+    }
+
+    .lightbox__close {
+      position: absolute;
+      top: calc(-1 * var(--space-10));
+      right: 0;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(250,249,246,0.6);
+      background: none;
+      border: 1px solid rgba(250,249,246,0.15);
+      border-radius: 50%;
+      cursor: pointer;
+      transition:
+        color        var(--duration-base) var(--ease-default),
+        border-color var(--duration-base) var(--ease-default),
+        transform    var(--duration-base) var(--ease-spring);
+    }
+
+    .lightbox__close:hover {
+      color: var(--color-text-inverse);
+      border-color: rgba(250,249,246,0.5);
+      transform: rotate(90deg);
+    }
+
+    .lightbox__close svg { width: 16px; height: 16px; }
+
+    .lightbox__nav {
+      display: flex;
+      gap: var(--space-3);
+    }
+
+    .lightbox__nav-btn {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(250,249,246,0.6);
+      background: rgba(250,249,246,0.06);
+      border: 1px solid rgba(250,249,246,0.1);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition:
+        color            var(--duration-base) var(--ease-default),
+        background-color var(--duration-base) var(--ease-default),
+        border-color     var(--duration-base) var(--ease-default);
+    }
+
+    .lightbox__nav-btn:hover {
+      color: var(--color-text-inverse);
+      background-color: rgba(250,249,246,0.12);
+      border-color: rgba(250,249,246,0.3);
+    }
+
+    .lightbox__nav-btn svg { width: 16px; height: 16px; }
+
+    /* ── CTA strip pri dnu ─────────────────────────────── */
+    .portfolio-cta {
+      background-color: var(--color-bg-dark);
+      padding-block: var(--space-20);
+      text-align: center;
+    }
+
+    .portfolio-cta__eyebrow {
+      display: block;
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-accent-light);
+      margin-bottom: var(--space-5);
+    }
+
+    .portfolio-cta__title {
+      font-family: var(--font-serif);
+      font-size: var(--text-4xl);
+      font-weight: var(--font-weight-light);
+      line-height: var(--leading-snug);
+      color: var(--color-text-inverse);
+      margin-bottom: var(--space-5);
+      letter-spacing: -0.01em;
+    }
+
+    .portfolio-cta__title em {
+      font-style: italic;
+      color: rgba(250,249,246,0.5);
+    }
+
+    .portfolio-cta__sub {
+      font-size: var(--text-base);
+      color: rgba(250,249,246,0.55);
+      line-height: var(--leading-relaxed);
+      max-width: 480px;
+      margin-inline: auto;
+      margin-bottom: var(--space-10);
+    }
+
+    .portfolio-cta__actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-5);
+      flex-wrap: wrap;
+    }
+
+    /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .portfolio-masonry { columns: 2; }
+    }
+
+    @media (max-width: 640px) {
+      .portfolio-masonry { columns: 1; column-gap: 0; }
+      .portfolio-item { margin-bottom: var(--space-4); border-radius: var(--radius-sm); }
+      .filter-bar__count { display: none; }
+      .page-hero__meta { flex-wrap: wrap; gap: var(--space-5); }
+      .lightbox__caption { flex-direction: column; align-items: flex-start; }
+      .portfolio-cta__title { font-size: var(--text-3xl); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================================
+       NAVIGATION
+       ================================================================ -->
+  <header class="nav nav--solid" id="main-nav" role="banner">
+    <div class="container">
+      <div class="nav__inner">
+
+        <a href="index.html" class="nav__logo" aria-label="Studio Gobo — Naslovna strana">
+          <span class="nav__logo-name">Studio Gobo</span>
+          <span class="nav__logo-tagline">Foto &amp; Video Studio</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Glavna navigacija">
+          <a href="index.html"     class="nav__link">Početna</a>
+          <a href="oprema.html"    class="nav__link">Prostor &amp; Oprema</a>
+          <a href="panorama.html"  class="nav__link">Panorama</a>
+          <a href="portfolio.html" class="nav__link nav__link--active" aria-current="page">Portfolio</a>
+          <a href="price.html"     class="nav__link">Cenovnik</a>
+          <a href="feedback.html"  class="nav__link">Utisci</a>
+          <a href="kontakt.html"   class="nav__link">Kontakt</a>
+          <a href="kontakt.html#rezervacija" class="btn btn--nav nav__cta">Rezerviši Studio</a>
+        </nav>
+
+        <button class="nav__toggle" id="nav-toggle" aria-label="Otvori meni" aria-expanded="false">
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+
+  <main id="main-content">
+
+    <!-- ================================================================
+         PAGE HERO
+         ================================================================ -->
+    <section class="page-hero" aria-labelledby="portfolio-page-title">
+      <div class="container">
+
+        <p class="page-hero__label">Naši Radovi</p>
+
+        <h1 class="page-hero__title" id="portfolio-page-title">
+          Portfolio
+        </h1>
+
+        <p class="page-hero__subtitle">
+          Svaki projekat koji ovde vidite nastao je u prostorima Studio Gobo.
+          Fotografije i editorijali lokalnih i regionalnih fotografa, brendova
+          i produkcijskih timova koji su prepoznali vrednost pravog studijskog okruženja.
+        </p>
+
+        <!-- Statistike -->
+        <div class="page-hero__meta" aria-label="Statistike portfolio-a">
+          <div class="page-hero__stat">
+            <span class="page-hero__stat-value">120+</span>
+            <span class="page-hero__stat-label">Projekata</span>
+          </div>
+          <div class="page-hero__stat-sep" aria-hidden="true"></div>
+          <div class="page-hero__stat">
+            <span class="page-hero__stat-value">48</span>
+            <span class="page-hero__stat-label">Fotografa &amp; Timova</span>
+          </div>
+          <div class="page-hero__stat-sep" aria-hidden="true"></div>
+          <div class="page-hero__stat">
+            <span class="page-hero__stat-value">5</span>
+            <span class="page-hero__stat-label">Kategorija</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         FILTER BAR
+         (data-filter-list="portfolio-grid" je hook za main.js filter logiku)
+         ================================================================ -->
+    <div class="filter-bar" id="filter-bar" role="navigation" aria-label="Filter radova po kategoriji">
+      <div class="container">
+        <div class="filter-bar__inner">
+
+          <!-- Tag lista — main.js čita data-filter atribute -->
+          <ul
+            class="tag-list"
+            data-filter-list="portfolio-grid"
+            role="list"
+            aria-label="Kategorije"
+          >
+            <li role="listitem">
+              <button class="tag tag--active" data-filter="sve" aria-pressed="true">
+                Sve
+              </button>
+            </li>
+            <li role="listitem">
+              <button class="tag" data-filter="moda" aria-pressed="false">
+                Modni Editorijali
+              </button>
+            </li>
+            <li role="listitem">
+              <button class="tag" data-filter="portreti" aria-pressed="false">
+                Portreti
+              </button>
+            </li>
+            <li role="listitem">
+              <button class="tag" data-filter="enterijer" aria-pressed="false">
+                Enterijer
+              </button>
+            </li>
+            <li role="listitem">
+              <button class="tag" data-filter="proizvodi" aria-pressed="false">
+                Proizvodi
+              </button>
+            </li>
+            <li role="listitem">
+              <button class="tag" data-filter="video" aria-pressed="false">
+                Video
+              </button>
+            </li>
+          </ul>
+
+          <!-- Broj vidljivih stavki (JS ažurira) -->
+          <p class="filter-bar__count" aria-live="polite" aria-atomic="true">
+            Prikazano: <strong id="visible-count">18</strong> radova
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ================================================================
+         PORTFOLIO MASONRY GRID
+         id="portfolio-grid" je target za main.js filter logiku.
+         data-category na svakom itemu odgovara data-filter vrednostima.
+         ================================================================ -->
+    <section class="portfolio-section section--bg-primary" aria-labelledby="grid-heading">
+      <h2 id="grid-heading" class="sr-only">Galerija radova</h2>
+
+      <div class="container">
+        <div class="portfolio-masonry" id="portfolio-grid" role="list">
+
+
+          <!-- ── MODA 1 ─────────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--tall reveal"
+            data-category="moda"
+            data-title="Prolećna Kolekcija 2024"
+            data-index="0"
+            role="listitem"
+            tabindex="0"
+            aria-label="Modni editorijal: Prolećna Kolekcija 2024"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:2/3;">
+                <span class="portfolio-item__placeholder-text">Modni editorial<br />Prolećna kolekcija</span>
+              </div>
+              <!--
+              <img
+                src="assets/placeholders/portfolio-moda-01.jpg"
+                alt="Modni editorijal — Prolećna kolekcija 2024, Studio Gobo"
+                loading="lazy"
+              />
+              -->
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Modni Editorial</span>
+              <h3 class="portfolio-item__title">Prolećna Kolekcija 2024</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── PORTRETI 1 ──────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--std reveal"
+            data-category="portreti"
+            data-title="Portretna Sesija — Ana M."
+            data-index="1"
+            role="listitem"
+            tabindex="0"
+            aria-label="Portret: Portretna Sesija Ana M."
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:4/5;">
+                <span class="portfolio-item__placeholder-text">Portret sesija<br />Prirodno svetlo</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Portreti</span>
+              <h3 class="portfolio-item__title">Portretna Sesija — Ana M.</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── PROIZVODI 1 ─────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--square reveal"
+            data-category="proizvodi"
+            data-title="Kozmetički Brendirani Sadržaj"
+            data-index="2"
+            role="listitem"
+            tabindex="0"
+            aria-label="Produkt fotografija: Kozmetički brendirani sadržaj"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:1/1;">
+                <span class="portfolio-item__placeholder-text">Produkt fotografija<br />Kozmetika &amp; parfemi</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Proizvodi</span>
+              <h3 class="portfolio-item__title">Kozmetički Brendirani Sadržaj</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── ENTERIJER 1 ─────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--wide reveal"
+            data-category="enterijer"
+            data-title="Vintage Ambijet — Drvene Grede"
+            data-index="3"
+            role="listitem"
+            tabindex="0"
+            aria-label="Enterijer: Vintage ambijent drvene grede"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:3/2;">
+                <span class="portfolio-item__placeholder-text">Enterijer studija<br />Vintage ambijet</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Enterijer</span>
+              <h3 class="portfolio-item__title">Vintage Ambijent — Drvene Grede</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── MODA 2 ─────────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--std reveal"
+            data-category="moda"
+            data-title="Editorial — Monohromatski Look"
+            data-index="4"
+            role="listitem"
+            tabindex="0"
+            aria-label="Modni editorijal: Monohromatski look"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:4/5;">
+                <span class="portfolio-item__placeholder-text">Modni editorial<br />Monohromatski look</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Modni Editorial</span>
+              <h3 class="portfolio-item__title">Editorial — Monohromatski Look</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── VIDEO 1 ────────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--wide reveal"
+            data-category="video"
+            data-title="Muzički Spot — Produkcija"
+            data-index="5"
+            role="listitem"
+            tabindex="0"
+            aria-label="Video produkcija: Muzički spot"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:3/2; position:relative;">
+                <span class="portfolio-item__placeholder-text">Video produkcija<br />Muzički spot</span>
+                <!-- Play ikonica na video stavkama -->
+                <div style="
+                  position:absolute;
+                  width:48px; height:48px;
+                  background:rgba(101,94,85,0.85);
+                  border-radius:50%;
+                  display:flex; align-items:center; justify-content:center;
+                  top:50%; left:50%; transform:translate(-50%,-50%);
+                " aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M6 4l9 5-9 5V4z" fill="#FAF9F6"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Video</span>
+              <h3 class="portfolio-item__title">Muzički Spot — Produkcija</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── PORTRETI 2 ──────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--tall reveal"
+            data-category="portreti"
+            data-title="Poslovni Portret — Korporativni Stil"
+            data-index="6"
+            role="listitem"
+            tabindex="0"
+            aria-label="Portret: Poslovni portret korporativni stil"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:2/3;">
+                <span class="portfolio-item__placeholder-text">Poslovni portret<br />Korporativni stil</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Portreti</span>
+              <h3 class="portfolio-item__title">Poslovni Portret — Korporativni Stil</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── PROIZVODI 2 ─────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--std reveal"
+            data-category="proizvodi"
+            data-title="Nakit — Detaljna Fotografija"
+            data-index="7"
+            role="listitem"
+            tabindex="0"
+            aria-label="Produkt fotografija: Nakit detaljna fotografija"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:4/5;">
+                <span class="portfolio-item__placeholder-text">Produkt fotografija<br />Nakit &amp; satovi</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Proizvodi</span>
+              <h3 class="portfolio-item__title">Nakit — Detaljna Fotografija</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── MODA 3 ─────────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--wide reveal"
+            data-category="moda"
+            data-title="Kampanja — Lokalni Brend"
+            data-index="8"
+            role="listitem"
+            tabindex="0"
+            aria-label="Modni editorijal: Kampanja lokalni brend"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:3/2;">
+                <span class="portfolio-item__placeholder-text">Brendirana kampanja<br />Lokalni dizajn brend</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Modni Editorial</span>
+              <h3 class="portfolio-item__title">Kampanja — Lokalni Brend</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── ENTERIJER 2 ─────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--tall reveal"
+            data-category="enterijer"
+            data-title="Bela Ciklorama — Minimalistička Scena"
+            data-index="9"
+            role="listitem"
+            tabindex="0"
+            aria-label="Enterijer: Bela ciklorama minimalistička scena"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:2/3;">
+                <span class="portfolio-item__placeholder-text">Bela ciklorama<br />Minimalistička scena</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Enterijer</span>
+              <h3 class="portfolio-item__title">Bela Ciklorama — Minimalistička Scena</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── VIDEO 2 ────────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--std reveal"
+            data-category="video"
+            data-title="Reklamni Spot — Prehrambeni Brend"
+            data-index="10"
+            role="listitem"
+            tabindex="0"
+            aria-label="Video: Reklamni spot prehrambeni brend"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:4/5; position:relative;">
+                <span class="portfolio-item__placeholder-text">Reklamni spot<br />Prehrambeni brend</span>
+                <div style="
+                  position:absolute;
+                  width:48px; height:48px;
+                  background:rgba(101,94,85,0.85);
+                  border-radius:50%;
+                  display:flex; align-items:center; justify-content:center;
+                  top:50%; left:50%; transform:translate(-50%,-50%);
+                " aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M6 4l9 5-9 5V4z" fill="#FAF9F6"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Video</span>
+              <h3 class="portfolio-item__title">Reklamni Spot — Prehrambeni Brend</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── PORTRETI 3 ──────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--square reveal"
+            data-category="portreti"
+            data-title="Umetnički Portret — Dnevno Svetlo"
+            data-index="11"
+            role="listitem"
+            tabindex="0"
+            aria-label="Portret: Umetnički portret dnevno svetlo"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:1/1;">
+                <span class="portfolio-item__placeholder-text">Umetnički portret<br />Dnevno svetlo</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Portreti</span>
+              <h3 class="portfolio-item__title">Umetnički Portret — Dnevno Svetlo</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── PROIZVODI 3 ─────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--wide reveal"
+            data-category="proizvodi"
+            data-title="Modna Obuća — Lookbook"
+            data-index="12"
+            role="listitem"
+            tabindex="0"
+            aria-label="Produkt fotografija: Modna obuća lookbook"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:3/2;">
+                <span class="portfolio-item__placeholder-text">Lookbook fotografija<br />Modna obuća</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Proizvodi</span>
+              <h3 class="portfolio-item__title">Modna Obuća — Lookbook</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── MODA 4 ─────────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--tall reveal"
+            data-category="moda"
+            data-title="Haute Couture — Jesenja Kolekcija"
+            data-index="13"
+            role="listitem"
+            tabindex="0"
+            aria-label="Modni editorijal: Haute couture jesenja kolekcija"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:2/3;">
+                <span class="portfolio-item__placeholder-text">Haute couture<br />Jesenja kolekcija</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Modni Editorial</span>
+              <h3 class="portfolio-item__title">Haute Couture — Jesenja Kolekcija</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── ENTERIJER 3 ─────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--std reveal"
+            data-category="enterijer"
+            data-title="Industrijski Detalji — Čelik i Drvo"
+            data-index="14"
+            role="listitem"
+            tabindex="0"
+            aria-label="Enterijer: Industrijski detalji čelik i drvo"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:4/5;">
+                <span class="portfolio-item__placeholder-text">Industrijski enterijer<br />Čelik i drvo</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Enterijer</span>
+              <h3 class="portfolio-item__title">Industrijski Detalji — Čelik i Drvo</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── PORTRETI 4 ──────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--wide reveal"
+            data-category="portreti"
+            data-title="Porodična Sesija — Topla Atmosfera"
+            data-index="15"
+            role="listitem"
+            tabindex="0"
+            aria-label="Portret: Porodična sesija topla atmosfera"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:3/2;">
+                <span class="portfolio-item__placeholder-text">Porodična sesija<br />Topla atmosfera</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Portreti</span>
+              <h3 class="portfolio-item__title">Porodična Sesija — Topla Atmosfera</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── MODA 5 ─────────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--square reveal"
+            data-category="moda"
+            data-title="Minimalizam — Bela Ciklorama"
+            data-index="16"
+            role="listitem"
+            tabindex="0"
+            aria-label="Modni editorijal: Minimalizam bela ciklorama"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:1/1;">
+                <span class="portfolio-item__placeholder-text">Minimalistički editorial<br />Bela ciklorama</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Modni Editorial</span>
+              <h3 class="portfolio-item__title">Minimalizam — Bela Ciklorama</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+          <!-- ── PROIZVODI 4 ─────────────────────────────────── -->
+          <article
+            class="portfolio-item portfolio-item--std reveal"
+            data-category="proizvodi"
+            data-title="Hrana i Piće — Gastronomski Sadržaj"
+            data-index="17"
+            role="listitem"
+            tabindex="0"
+            aria-label="Produkt fotografija: Hrana i piće gastronomski sadržaj"
+          >
+            <div class="portfolio-item__img">
+              <div class="portfolio-item__placeholder" style="aspect-ratio:4/5;">
+                <span class="portfolio-item__placeholder-text">Gastronomska fotografija<br />Hrana i piće</span>
+              </div>
+            </div>
+            <div class="portfolio-item__overlay" aria-hidden="true">
+              <span class="portfolio-item__category">Proizvodi</span>
+              <h3 class="portfolio-item__title">Hrana i Piće — Gastronomski Sadržaj</h3>
+            </div>
+            <div class="portfolio-item__expand" aria-hidden="true">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 2h4M2 2v4M12 2H8M12 2v4M2 12h4M2 12v-4M12 12H8M12 12v-4"/>
+              </svg>
+            </div>
+          </article>
+
+
+        </div><!-- /portfolio-grid -->
+
+        <!-- Poruka kada nema rezultata (JS pokazuje/skriva) -->
+        <div class="portfolio-empty" id="portfolio-empty" aria-live="polite" hidden>
+          <p class="portfolio-empty__icon" aria-hidden="true">◯</p>
+          <p class="portfolio-empty__text">Nema radova u ovoj kategoriji.</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         CTA STRIP
+         ================================================================ -->
+    <section class="portfolio-cta" aria-labelledby="cta-title">
+      <div class="container">
+        <span class="portfolio-cta__eyebrow">Sledeći korak</span>
+        <h2 class="portfolio-cta__title" id="cta-title">
+          Vaš projekat može biti<br />
+          <em>sledeći ovde</em>
+        </h2>
+        <p class="portfolio-cta__sub">
+          Zakupite Studio Gobo i kreirajte fotografije i video sadržaj
+          koji ostavljaju utisak. Naš prostor je spreman za vašu viziju.
+        </p>
+        <div class="portfolio-cta__actions">
+          <a href="kontakt.html#rezervacija" class="btn btn--primary">
+            Rezerviši Studio
+            <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="price.html" class="btn btn--ghost">
+            Pogledaj Cenovnik
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================================================================
+       LIGHTBOX
+       ================================================================ -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Uvećani prikaz fotografije"
+    aria-hidden="true"
+  >
+    <div class="lightbox__inner">
+
+      <button class="lightbox__close" id="lightbox-close" aria-label="Zatvori">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M2 2l12 12M14 2L2 14" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="lightbox__img-wrap" id="lightbox-img-wrap">
+        <div class="lightbox__placeholder">
+          <span class="lightbox__placeholder-text">Fotografija</span>
+        </div>
+      </div>
+
+      <div class="lightbox__caption">
+        <div class="lightbox__caption-text">
+          <p class="lightbox__caption-category" id="lightbox-category">Kategorija</p>
+          <h3 class="lightbox__caption-title" id="lightbox-title">Naziv projekta</h3>
+        </div>
+        <nav class="lightbox__nav" aria-label="Navigacija između fotografija">
+          <button class="lightbox__nav-btn" id="lightbox-prev" aria-label="Prethodna fotografija">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M10 4L6 8l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="lightbox__nav-btn" id="lightbox-next" aria-label="Sledeća fotografija">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Screen reader only utility -->
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .portfolio-empty {
+      text-align: center;
+      padding-block: var(--space-20);
+    }
+    .portfolio-empty__icon {
+      font-size: 3rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-4);
+      opacity: 0.4;
+    }
+    .portfolio-empty__text {
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      font-style: italic;
+      color: var(--color-text-muted);
+    }
+  </style>
+
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer__main">
+
+        <div class="footer__brand">
+          <p class="footer__logo">Studio Gobo</p>
+          <p class="footer__tagline">
+            Profesionalni foto i video studio u Novom Sadu.
+            Vaše vizije, naš prostor — zajedno stvaramo nešto posebno.
+          </p>
+          <nav class="footer__social" aria-label="Društvene mreže">
+            <a href="#" class="footer__social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+              </svg>
+            </a>
+          </nav>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__col-title">Navigacija</h3>
+          <nav class="footer__links" aria-label="Footer navigacija">
+            <a href="index.html"     class="footer__link">Početna</a>
+            <a href="oprema.html"    class="footer__link">Prostor &amp; Oprema</a>
+            <a href="panorama.html"  class="footer__link">Virtualna Panorama</a>
+            <a href="portfolio.html" class="footer__link">Portfolio</a>
+            <a href="price.html"     class="footer__link">Cenovnik</a>
+            <a href="feedback.html"  class="footer__link">Utisci</a>
+            <a href="kontakt.html"   class="footer__link">Kontakt &amp; Rezervacija</a>
+          </nav>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__col-title">Radno vreme</h3>
+          <dl class="footer__hours">
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Pon – Pet</dt>
+              <dd>08:00 – 22:00</dd>
+            </div>
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Subota</dt>
+              <dd>09:00 – 20:00</dd>
+            </div>
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Nedjelja</dt>
+              <dd>Po dogovoru</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__col-title">Kontakt</h3>
+          <address class="footer__address">
+            Ulica Studenskih brigada 12<br />
+            21000 Novi Sad, Srbija<br /><br />
+            <a href="tel:+38121000000" class="footer__link">+381 21 000 000</a><br />
+            <a href="mailto:info@studiogobo.rs" class="footer__link">info@studiogobo.rs</a>
+          </address>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">
+          &copy; <span id="current-year"></span> Studio Gobo. Sva prava zadržana.
+        </p>
+        <nav class="footer__bottom-links" aria-label="Pravne stranice">
+          <a href="#" class="footer__bottom-link">Politika privatnosti</a>
+          <a href="#" class="footer__bottom-link">Uslovi korišćenja</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       JAVASCRIPT
+       ================================================================ -->
+  <script src="js/main.js"></script>
+  <script>
+    /* ================================================================
+       PORTFOLIO.HTML — Page-specific JavaScript
+       ================================================================ */
+
+    /* ── 1. Filter bar shadow on scroll ─────────────────────────── */
+    (function () {
+      const bar = document.getElementById('filter-bar');
+      if (!bar) return;
+      window.addEventListener('scroll', () => {
+        bar.classList.toggle('filter-bar--shadowed', window.scrollY > 200);
+      }, { passive: true });
+    })();
+
+
+    /* ── 2. Tag filter — proširenje main.js logike ──────────────── */
+    /*
+       main.js initTagFilter() radi na osnovu data-filter-list i
+       data-category atributa koristeći opacity/pointer-events pristup.
+       Ovde ga nadograđujemo da:
+         a) koristi portfolio-item--hidden klasu (za CSS animaciju)
+         b) ažurira broj vidljivih stavki (#visible-count)
+         c) toggleuje aria-pressed na tagovima
+         d) pokazuje/skriva empty state poruku
+    */
+    (function () {
+      const tagList    = document.querySelector('[data-filter-list="portfolio-grid"]');
+      const grid       = document.getElementById('portfolio-grid');
+      const countEl    = document.getElementById('visible-count');
+      const emptyEl    = document.getElementById('portfolio-empty');
+      if (!tagList || !grid) return;
+
+      const tags  = tagList.querySelectorAll('[data-filter]');
+      const items = grid.querySelectorAll('[data-category]');
+
+      function applyFilter(filter) {
+        let visible = 0;
+
+        items.forEach(item => {
+          const match = filter === 'sve' || item.dataset.category === filter;
+          item.classList.toggle('portfolio-item--hidden', !match);
+          if (match) visible++;
+        });
+
+        // Count
+        if (countEl) countEl.textContent = visible;
+
+        // Empty state
+        if (emptyEl) emptyEl.hidden = visible > 0;
+      }
+
+      tags.forEach(tag => {
+        tag.addEventListener('click', () => {
+          // aria-pressed toggle
+          tags.forEach(t => t.setAttribute('aria-pressed', 'false'));
+          tag.setAttribute('aria-pressed', 'true');
+
+          // Active klasa
+          tags.forEach(t => t.classList.remove('tag--active'));
+          tag.classList.add('tag--active');
+
+          applyFilter(tag.dataset.filter);
+        });
+      });
+
+      // Inicijalni count
+      if (countEl) countEl.textContent = items.length;
+    })();
+
+
+    /* ── 3. Lightbox ────────────────────────────────────────────── */
+    (function () {
+      const lightbox   = document.getElementById('lightbox');
+      const closeBtn   = document.getElementById('lightbox-close');
+      const prevBtn    = document.getElementById('lightbox-prev');
+      const nextBtn    = document.getElementById('lightbox-next');
+      const titleEl    = document.getElementById('lightbox-title');
+      const catEl      = document.getElementById('lightbox-category');
+      const imgWrap    = document.getElementById('lightbox-img-wrap');
+      if (!lightbox) return;
+
+      // Kolekija vidljivih stavki
+      function getVisibleItems() {
+        return Array.from(
+          document.querySelectorAll('.portfolio-item:not(.portfolio-item--hidden)')
+        );
+      }
+
+      let currentIndex = 0;
+
+      function openLightbox(item) {
+        const visible = getVisibleItems();
+        currentIndex  = visible.indexOf(item);
+
+        renderLightbox(item);
+        lightbox.classList.add('lightbox--open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('lightbox--open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      function renderLightbox(item) {
+        const title    = item.dataset.title    || 'Studio Gobo';
+        const category = item.dataset.category || '';
+
+        // Capitalize kategorija
+        const catLabel = category.charAt(0).toUpperCase() + category.slice(1);
+
+        if (titleEl) titleEl.textContent = title;
+        if (catEl)   catEl.textContent   = catLabel;
+
+        // Ovde možeš ubaciti pravu img src — za sada prikazuje placeholder
+        if (imgWrap) {
+          const imgEl = item.querySelector('img');
+          if (imgEl) {
+            imgWrap.innerHTML = `<img src="${imgEl.src}" alt="${imgEl.alt}" style="width:100%;max-height:80vh;object-fit:contain;">`;
+          } else {
+            imgWrap.innerHTML = `
+              <div class="lightbox__placeholder">
+                <span class="lightbox__placeholder-text">${title}</span>
+              </div>`;
+          }
+        }
+      }
+
+      function navigate(dir) {
+        const visible = getVisibleItems();
+        currentIndex  = (currentIndex + dir + visible.length) % visible.length;
+        renderLightbox(visible[currentIndex]);
+      }
+
+      // Event: klik na portfolio item
+      document.querySelectorAll('.portfolio-item').forEach(item => {
+        item.addEventListener('click', () => {
+          if (!item.classList.contains('portfolio-item--hidden')) {
+            openLightbox(item);
+          }
+        });
+
+        // Keyboard (Enter / Space)
+        item.addEventListener('keydown', (e) => {
+          if ((e.key === 'Enter' || e.key === ' ') && !item.classList.contains('portfolio-item--hidden')) {
+            e.preventDefault();
+            openLightbox(item);
+          }
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+      if (prevBtn)  prevBtn.addEventListener('click', () => navigate(-1));
+      if (nextBtn)  nextBtn.addEventListener('click', () => navigate(1));
+
+      // Keyboard navigacija unutar lightbox-a
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('lightbox--open')) return;
+        if (e.key === 'Escape')     closeLightbox();
+        if (e.key === 'ArrowLeft')  navigate(-1);
+        if (e.key === 'ArrowRight') navigate(1);
+      });
+
+      // Klik na overlay (van inner) zatvara
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+    })();
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+/* ============================================================
+   STUDIO GOBO — Layout Primitives
+   layout.css
+   Strukturni layout sistemi koji se dele između svih stranica.
+   Specifični page stilovi idu u inline <style> blokove u
+   odgovarajućim HTML fajlovima.
+   ============================================================ */
+
+
+/* ── Page shell ─────────────────────────────────────────────── */
+html {
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-light);
+  line-height: var(--leading-normal);
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  /* Offset for fixed nav */
+  /* Hero pages override this; inner pages use it */
+}
+
+/* ── Container ──────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.container--wide {
+  max-width: var(--container-wide);
+}
+
+.container--flush {
+  padding-inline: 0;
+}
+
+
+/* ── Page hero (inner pages — no full-screen background) ────── */
+.page-hero {
+  padding-top: calc(var(--nav-height) + var(--space-20));
+  padding-bottom: var(--space-16);
+  background-color: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.page-hero__label {
+  display: inline-block;
+  font-size: var(--text-2xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-5);
+}
+
+.page-hero__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-5xl);
+  font-weight: var(--font-weight-light);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-6);
+}
+
+.page-hero__title em {
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.page-hero__subtitle {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-light);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+  max-width: 600px;
+}
+
+/* ── Section spacing ────────────────────────────────────────── */
+.section {
+  padding-block: var(--space-24);
+}
+
+.section--lg {
+  padding-block: var(--space-32);
+}
+
+.section--sm {
+  padding-block: var(--space-16);
+}
+
+.section--bg-primary {
+  background-color: var(--color-bg-primary);
+}
+
+.section--bg-secondary {
+  background-color: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.section--bg-dark {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+}
+
+/* ── Section header ─────────────────────────────────────────── */
+.section-header {
+  margin-bottom: var(--space-12);
+}
+
+.section-header--center {
+  text-align: center;
+}
+
+.section-header--space-between {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.section-label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-4);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-light);
+  line-height: var(--leading-snug);
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.section-title--inverse { color: var(--color-text-inverse); }
+.section-title--inverse em { color: rgba(250,249,246,0.5); }
+
+.section-subtitle {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-light);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+  max-width: 560px;
+  margin-top: var(--space-4);
+}
+
+.section-subtitle--center { margin-inline: auto; }
+
+.section-subtitle--inverse { color: rgba(250,249,246,0.65); }
+
+
+/* ── Grid systems ───────────────────────────────────────────── */
+
+/* Auto-fill responsive grid */
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-8);
+}
+
+/* Fixed-column grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-8);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+
+/* Split layout — content + media */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.split--reverse { direction: rtl; }
+.split--reverse > * { direction: ltr; }
+
+/* Masonry-style image grid */
+.masonry {
+  columns: 3;
+  column-gap: var(--space-4);
+}
+
+.masonry__item {
+  break-inside: avoid;
+  margin-bottom: var(--space-4);
+}
+
+/* ── Flex utilities ─────────────────────────────────────────── */
+.flex { display: flex; }
+.flex--center { align-items: center; justify-content: center; }
+.flex--between { align-items: center; justify-content: space-between; }
+.flex--gap-sm { gap: var(--space-4); }
+.flex--gap-md { gap: var(--space-6); }
+.flex--gap-lg { gap: var(--space-8); }
+.flex--col { flex-direction: column; }
+.flex--wrap { flex-wrap: wrap; }
+
+/* ── Divider ────────────────────────────────────────────────── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border);
+  margin-block: var(--space-12);
+}
+
+.divider--accent {
+  background: linear-gradient(to right, var(--color-accent), transparent);
+  height: 1px;
+}
+
+/* ── Spacer utility ─────────────────────────────────────────── */
+.spacer-sm  { height: var(--space-8); }
+.spacer-md  { height: var(--space-16); }
+.spacer-lg  { height: var(--space-24); }
+
+
+/* ── Sticky nav offset for inner pages ─────────────────────── */
+.has-fixed-nav {
+  padding-top: var(--nav-height);
+}
+
+
+/* ================================================================
+   RESPONSIVE BREAKPOINTS
+   ================================================================ */
+
+/* ── Tablet (≤ 1024px) ──────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .split  { grid-template-columns: 1fr; }
+  .split--reverse { direction: ltr; }
+  .masonry { columns: 2; }
+
+  .page-hero__title { font-size: var(--text-4xl); }
+  .section-title    { font-size: var(--text-3xl); }
+}
+
+/* ── Mobile (≤ 768px) ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: 1fr; }
+  .masonry { columns: 1; }
+
+  .section-header--space-between {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-hero__title { font-size: var(--text-3xl); }
+  .section-title    { font-size: var(--text-2xl); }
+
+  .section { padding-block: var(--space-16); }
+  .section--lg { padding-block: var(--space-20); }
+}
+
+/* ── Small mobile (≤ 480px) ─────────────────────────────────── */
+@media (max-width: 480px) {
+  .page-hero__title { font-size: var(--text-2xl); }
+}

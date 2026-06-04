@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Studio Gobo — Profesionalni foto i video studio u Novom Sadu. Bela ciklorama, dnevno svetlo, premium rekviziti. Zakupite prostor za vaš sledeći projekat." />
+
+  <title>Studio Gobo — Profesionalni Foto & Video Studio</title>
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <!-- Page-specific inline style block (minimal, structural overrides only) -->
+  <style>
+    /* ====================================================
+       INDEX.HTML — Page Styles
+       All design tokens imported from variables.css
+       ==================================================== */
+
+    /* ── Global Base ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      font-family: var(--font-sans);
+      font-weight: var(--font-weight-light);
+      line-height: var(--leading-normal);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ── Container ────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--container-padding);
+    }
+
+    /* ── Section Label ────────────────────────────────── */
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: var(--text-2xs);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-5);
+    }
+
+    /* ── Buttons ──────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition:
+        background-color var(--duration-base) var(--ease-editorial),
+        color var(--duration-base) var(--ease-editorial),
+        transform var(--duration-fast) var(--ease-default),
+        box-shadow var(--duration-base) var(--ease-default);
+      text-decoration: none;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn--primary {
+      background-color: var(--color-accent);
+      color: var(--color-text-inverse);
+      padding: var(--space-4) var(--space-8);
+      border-radius: var(--radius-sm);
+    }
+
+    .btn--primary:hover {
+      background-color: var(--color-accent-dark);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn--outline {
+      background-color: transparent;
+      color: var(--color-text-primary);
+      padding: var(--space-3) var(--space-6);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .btn--ghost {
+      background-color: transparent;
+      color: var(--color-text-inverse);
+      padding: var(--space-4) var(--space-8);
+      border: 1px solid rgba(250, 249, 246, 0.4);
+      border-radius: var(--radius-sm);
+    }
+
+    .btn--ghost:hover {
+      background-color: rgba(250, 249, 246, 0.1);
+      border-color: rgba(250, 249, 246, 0.7);
+    }
+
+    .btn--nav {
+      background-color: var(--color-accent);
+      color: var(--color-text-inverse);
+      padding: var(--space-2) var(--space-5);
+      border-radius: var(--radius-sm);
+      font-size: var(--text-2xs);
+    }
+
+    .btn--nav:hover {
+      background-color: var(--color-accent-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Arrow icon */
+    .btn__arrow {
+      width: 16px;
+      height: 16px;
+      transition: transform var(--duration-base) var(--ease-spring);
+      flex-shrink: 0;
+    }
+
+    .btn:hover .btn__arrow { transform: translateX(4px); }
+
+
+    /* ================================================================
+       NAVIGATION
+       ================================================================ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: var(--z-sticky);
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      transition:
+        background-color var(--duration-slow) var(--ease-editorial),
+        backdrop-filter var(--duration-slow) var(--ease-editorial),
+        box-shadow var(--duration-slow) var(--ease-default);
+    }
+
+    .nav--scrolled {
+      background-color: var(--color-overlay-light);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    /* Logo */
+    .nav__logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      gap: 2px;
+      text-decoration: none;
+    }
+
+    .nav__logo-name {
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: 0.04em;
+      color: var(--color-text-primary);
+      transition: color var(--duration-base) var(--ease-default);
+    }
+
+    .nav__logo-tagline {
+      font-family: var(--font-sans);
+      font-size: var(--text-2xs);
+      font-weight: var(--font-weight-regular);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      transition: color var(--duration-base) var(--ease-default);
+    }
+
+    .nav__logo:hover .nav__logo-name { color: var(--color-accent); }
+
+    /* Links */
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+    }
+
+    .nav__link {
+      font-size: var(--text-xs);
+      font-weight: var(--font-weight-regular);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      position: relative;
+      padding-bottom: 2px;
+      transition: color var(--duration-base) var(--ease-default);
+    }
+
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--color-accent);
+      transition: width var(--duration-base) var(--ease-editorial);
+    }
+
+    .nav__link:hover { color: var(--color-text-primary); }
+    .nav__link:hover::after { width: 100%; }
+    .nav__link--active { color: var(--color-text-primary); }
+    .nav__link--active::after { width: 100%; }
+
+    /* CTA */
+    .nav__cta { margin-left: var(--space-6); }
+
+    /* Mobile toggle */
+    .nav__toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: var(--space-2);
+    }
+
+    .nav__toggle-bar {
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--color-text-primary);
+      border-radius: 2px;
+      transition: transform var(--duration-base) var(--ease-default), opacity var(--duration-base);
+    }
+
+
+    /* ================================================================
+       HERO
+       ================================================================ */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background-color: var(--color-bg-dark);
+    }
+
+    /* Background image placeholder */
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: var(--z-below);
+    }
+
+    .hero__bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      opacity: 0.75;
+      transition: transform var(--duration-slower) var(--ease-editorial);
+    }
+
+    /* Gradient overlay — bottom fade for text legibility */
+    .hero__bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(30, 27, 24, 0.88) 0%,
+        rgba(30, 27, 24, 0.40) 45%,
+        rgba(30, 27, 24, 0.10) 100%
+      );
+    }
+
+    /* Placeholder when no image */
+    .hero__bg-placeholder {
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(135deg, #2a2522 0%, #1a1714 50%, #252019 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero__bg-placeholder-text {
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: rgba(250,249,246,0.2);
+    }
+
+    /* Content */
+    .hero__content {
+      position: relative;
+      z-index: var(--z-above);
+      width: 100%;
+      padding-bottom: var(--space-20);
+    }
+
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: flex-end;
+      gap: var(--space-16);
+    }
+
+    .hero__label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-family: var(--font-sans);
+      font-size: var(--text-2xs);
+      font-weight: var(--font-weight-regular);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: rgba(250,249,246,0.55);
+      margin-bottom: var(--space-6);
+    }
+
+    .hero__label-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--color-accent-light);
+      flex-shrink: 0;
+    }
+
+    .hero__title {
+      font-family: var(--font-serif);
+      font-size: var(--text-6xl);
+      font-weight: var(--font-weight-light);
+      line-height: var(--leading-tight);
+      color: var(--color-text-inverse);
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-8);
+      max-width: 780px;
+    }
+
+    .hero__title em {
+      font-style: italic;
+      font-weight: var(--font-weight-light);
+      color: rgba(250,249,246,0.75);
+    }
+
+    .hero__subtitle {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-light);
+      line-height: var(--leading-relaxed);
+      color: rgba(250,249,246,0.65);
+      max-width: 480px;
+      margin-bottom: var(--space-10);
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+    }
+
+    /* Side info panel */
+    .hero__meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+      text-align: right;
+      min-width: 160px;
+    }
+
+    .hero__meta-item { }
+
+    .hero__meta-value {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-inverse);
+      line-height: 1;
+      margin-bottom: var(--space-1);
+    }
+
+    .hero__meta-label {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: rgba(250,249,246,0.4);
+    }
+
+    /* Scroll indicator */
+    .hero__scroll {
+      position: absolute;
+      bottom: var(--space-8);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: var(--z-above);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      color: rgba(250,249,246,0.4);
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+
+    .hero__scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(250,249,246,0.4), transparent);
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+
+    /* ================================================================
+       INTRO STRIP
+       ================================================================ */
+    .intro {
+      background-color: var(--color-bg-secondary);
+      padding-block: var(--space-16);
+      border-top: 1px solid var(--color-border-light);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .intro__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-12);
+    }
+
+    .intro__item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-5);
+    }
+
+    .intro__item-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      color: var(--color-accent);
+      margin-top: 2px;
+    }
+
+    .intro__item-title {
+      font-family: var(--font-serif);
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: var(--space-2);
+    }
+
+    .intro__item-text {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+    }
+
+
+    /* ================================================================
+       SPACE PREVIEW (→ oprema.html)
+       ================================================================ */
+    .space {
+      padding-block: var(--space-32) var(--space-24);
+      background-color: var(--color-bg-primary);
+      overflow: hidden;
+    }
+
+    .space__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-20);
+      align-items: center;
+    }
+
+    .space__media {
+      position: relative;
+    }
+
+    .space__media-main {
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--color-bg-card);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .space__media-main img {
+      transition: transform var(--duration-slower) var(--ease-editorial);
+    }
+
+    .space__media-main:hover img { transform: scale(1.03); }
+
+    /* Floating thumbnail */
+    .space__media-thumb {
+      position: absolute;
+      bottom: -var(--space-8);
+      right: -var(--space-10);
+      width: 200px;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--color-bg-card);
+      box-shadow: var(--shadow-xl);
+      border: 4px solid var(--color-bg-primary);
+      bottom: -2rem;
+      right: -2.5rem;
+    }
+
+    .space__media-thumb img {
+      transition: transform var(--duration-slower) var(--ease-editorial);
+    }
+
+    .space__media-thumb:hover img { transform: scale(1.05); }
+
+    /* Decorative element */
+    .space__media-badge {
+      position: absolute;
+      top: var(--space-6);
+      left: calc(-1 * var(--space-6));
+      background-color: var(--color-accent);
+      color: var(--color-text-inverse);
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-sm);
+      font-size: var(--text-2xs);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      box-shadow: var(--shadow-md);
+    }
+
+    .space__content {}
+
+    .space__title {
+      font-family: var(--font-serif);
+      font-size: var(--text-4xl);
+      font-weight: var(--font-weight-light);
+      line-height: var(--leading-snug);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-6);
+      letter-spacing: -0.01em;
+    }
+
+    .space__title em {
+      font-style: italic;
+      color: var(--color-text-secondary);
+    }
+
+    .space__text {
+      font-size: var(--text-base);
+      line-height: var(--leading-relaxed);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+      max-width: 520px;
+    }
+
+    /* Feature checklist */
+    .space__features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3) var(--space-8);
+      margin-bottom: var(--space-10);
+    }
+
+    .space__feature {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .space__feature-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+
+    /* ================================================================
+       PORTFOLIO PREVIEW (→ portfolio.html)
+       ================================================================ */
+    .portfolio-preview {
+      background-color: var(--color-bg-secondary);
+      padding-block: var(--space-24);
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .portfolio-preview__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: var(--space-12);
+    }
+
+    .portfolio-preview__title {
+      font-family: var(--font-serif);
+      font-size: var(--text-4xl);
+      font-weight: var(--font-weight-light);
+      line-height: var(--leading-snug);
+      letter-spacing: -0.01em;
+      max-width: 480px;
+    }
+
+    .portfolio-preview__title em {
+      font-style: italic;
+      color: var(--color-text-secondary);
+    }
+
+    .portfolio-preview__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: var(--space-4);
+    }
+
+    /* First item spans 2 rows */
+    .portfolio-preview__item:first-child {
+      grid-row: span 2;
+    }
+
+    .portfolio-preview__item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background-color: var(--color-bg-card);
+      cursor: pointer;
+    }
+
+    .portfolio-preview__item:first-child .portfolio-preview__img { aspect-ratio: 3 / 4; }
+    .portfolio-preview__item:not(:first-child) .portfolio-preview__img { aspect-ratio: 4 / 3; }
+
+    .portfolio-preview__img {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .portfolio-preview__img img {
+      transition: transform var(--duration-slower) var(--ease-editorial);
+    }
+
+    .portfolio-preview__item:hover .portfolio-preview__img img {
+      transform: scale(1.05);
+    }
+
+    /* Hover overlay */
+    .portfolio-preview__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(30,27,24,0.7) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--duration-base) var(--ease-default);
+      display: flex;
+      align-items: flex-end;
+      padding: var(--space-5);
+    }
+
+    .portfolio-preview__item:hover .portfolio-preview__overlay {
+      opacity: 1;
+    }
+
+    .portfolio-preview__tag {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: rgba(250,249,246,0.85);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* Image placeholders */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--color-bg-card) 0%, #ddd8d0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+    }
+
+    .img-placeholder__text {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+
+    /* ================================================================
+       PRICING PREVIEW (→ price.html)
+       ================================================================ */
+    .pricing-preview {
+      background-color: var(--color-bg-dark);
+      padding-block: var(--space-24);
+      color: var(--color-text-inverse);
+    }
+
+    .pricing-preview__header {
+      text-align: center;
+      margin-bottom: var(--space-16);
+    }
+
+    .pricing-preview__label {
+      display: inline-block;
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-accent-light);
+      margin-bottom: var(--space-5);
+    }
+
+    .pricing-preview__title {
+      font-family: var(--font-serif);
+      font-size: var(--text-4xl);
+      font-weight: var(--font-weight-light);
+      line-height: var(--leading-snug);
+      color: var(--color-text-inverse);
+    }
+
+    .pricing-preview__title em {
+      font-style: italic;
+      color: rgba(250,249,246,0.5);
+    }
+
+    .pricing-preview__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+      margin-bottom: var(--space-12);
+    }
+
+    .pricing-card {
+      border: 1px solid rgba(250,249,246,0.08);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      background-color: rgba(250,249,246,0.03);
+      transition:
+        background-color var(--duration-base) var(--ease-default),
+        border-color var(--duration-base) var(--ease-default),
+        transform var(--duration-base) var(--ease-spring);
+    }
+
+    .pricing-card:hover {
+      background-color: rgba(250,249,246,0.06);
+      border-color: rgba(101, 94, 85, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .pricing-card--featured {
+      border-color: var(--color-accent);
+      background-color: rgba(101, 94, 85, 0.12);
+    }
+
+    .pricing-card__badge {
+      display: inline-block;
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-accent-light);
+      border: 1px solid var(--color-accent);
+      padding: 2px var(--space-3);
+      border-radius: var(--radius-full);
+      margin-bottom: var(--space-5);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .pricing-card__type {
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: rgba(250,249,246,0.45);
+      margin-bottom: var(--space-4);
+      font-weight: var(--font-weight-regular);
+    }
+
+    .pricing-card__price {
+      font-family: var(--font-serif);
+      font-size: var(--text-3xl);
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-inverse);
+      line-height: 1;
+      margin-bottom: var(--space-2);
+    }
+
+    .pricing-card__period {
+      font-size: var(--text-xs);
+      color: rgba(250,249,246,0.4);
+      margin-bottom: var(--space-6);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .pricing-card__divider {
+      height: 1px;
+      background-color: rgba(250,249,246,0.08);
+      margin-bottom: var(--space-6);
+    }
+
+    .pricing-card__features {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .pricing-card__feature {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--text-sm);
+      color: rgba(250,249,246,0.65);
+    }
+
+    .pricing-card__feature-check {
+      color: var(--color-accent-light);
+      flex-shrink: 0;
+    }
+
+    .pricing-preview__cta {
+      text-align: center;
+    }
+
+    .pricing-preview__cta-note {
+      font-size: var(--text-xs);
+      color: rgba(250,249,246,0.35);
+      margin-top: var(--space-5);
+      letter-spacing: var(--tracking-wide);
+    }
+
+
+    /* ================================================================
+       TESTIMONIAL / QUOTE STRIP
+       ================================================================ */
+    .quote-strip {
+      background-color: var(--color-bg-primary);
+      padding-block: var(--space-24);
+      text-align: center;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .quote-strip__mark {
+      font-family: var(--font-serif);
+      font-size: 5rem;
+      line-height: 0.5;
+      color: var(--color-accent);
+      opacity: 0.35;
+      margin-bottom: var(--space-8);
+      display: block;
+    }
+
+    .quote-strip__text {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-light);
+      font-style: italic;
+      line-height: var(--leading-snug);
+      color: var(--color-text-primary);
+      max-width: 700px;
+      margin-inline: auto;
+      margin-bottom: var(--space-8);
+    }
+
+    .quote-strip__author {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+
+    /* ================================================================
+       FOOTER
+       ================================================================ */
+    .footer {
+      background-color: var(--color-bg-secondary);
+      border-top: 1px solid var(--color-border);
+      padding-block: var(--space-16) var(--space-8);
+    }
+
+    .footer__main {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: var(--space-12);
+      margin-bottom: var(--space-16);
+    }
+
+    /* Brand column */
+    .footer__brand {}
+
+    .footer__logo {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: 0.04em;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-4);
+    }
+
+    .footer__tagline {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-6);
+      max-width: 280px;
+    }
+
+    .footer__social {
+      display: flex;
+      gap: var(--space-4);
+    }
+
+    .footer__social-link {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      color: var(--color-text-muted);
+      transition:
+        color var(--duration-base) var(--ease-default),
+        border-color var(--duration-base) var(--ease-default);
+    }
+
+    .footer__social-link:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    .footer__social-link svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Link columns */
+    .footer__col-title {
+      font-size: var(--text-2xs);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-5);
+    }
+
+    .footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .footer__link {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      transition: color var(--duration-base) var(--ease-default);
+    }
+
+    .footer__link:hover { color: var(--color-accent); }
+
+    /* Contact info */
+    .footer__address {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+      font-style: normal;
+    }
+
+    .footer__hours {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .footer__hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .footer__hours-day { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+
+    /* Bottom bar */
+    .footer__bottom {
+      border-top: 1px solid var(--color-border-light);
+      padding-top: var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer__copy {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .footer__bottom-links {
+      display: flex;
+      gap: var(--space-6);
+    }
+
+    .footer__bottom-link {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      letter-spacing: var(--tracking-wide);
+      transition: color var(--duration-base) var(--ease-default);
+    }
+
+    .footer__bottom-link:hover { color: var(--color-accent); }
+
+
+    /* ================================================================
+       RESPONSIVE
+       ================================================================ */
+    @media (max-width: 1024px) {
+      .space__inner { grid-template-columns: 1fr; gap: var(--space-12); }
+      .space__media { max-width: 520px; margin-inline: auto; }
+      .portfolio-preview__grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-preview__item:first-child { grid-row: span 1; }
+      .portfolio-preview__item:first-child .portfolio-preview__img { aspect-ratio: 4 / 3; }
+      .pricing-preview__grid { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
+      .footer__main { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+    }
+
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+      .nav__cta { display: none; }
+      .nav__toggle { display: flex; }
+
+      /* Mobile nav open state */
+      .nav--open .nav__links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+        inset: 0;
+        top: var(--nav-height);
+        background-color: var(--color-bg-secondary);
+        padding: var(--space-12) var(--space-6);
+        gap: var(--space-8);
+        z-index: var(--z-overlay);
+        border-top: 1px solid var(--color-border-light);
+      }
+
+      .nav--open .nav__link { font-size: var(--text-lg); letter-spacing: var(--tracking-wide); }
+      .nav--open .nav__cta { display: inline-flex; }
+
+      .hero__inner { grid-template-columns: 1fr; }
+      .hero__meta { display: none; }
+
+      .intro__inner { grid-template-columns: 1fr; gap: var(--space-8); }
+      .space__features { grid-template-columns: 1fr; }
+      .space__media-thumb { display: none; }
+      .portfolio-preview__grid { grid-template-columns: 1fr; }
+      .portfolio-preview__header { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+      .quote-strip__text { font-size: var(--text-xl); }
+      .footer__main { grid-template-columns: 1fr; }
+      .footer__bottom { flex-direction: column; gap: var(--space-4); text-align: center; }
+    }
+
+    /* ── Page Entrance Animations ─────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero__label  { animation: fadeUp var(--duration-slow) var(--ease-editorial) 0.2s both; }
+    .hero__title  { animation: fadeUp var(--duration-slow) var(--ease-editorial) 0.4s both; }
+    .hero__subtitle { animation: fadeUp var(--duration-slow) var(--ease-editorial) 0.55s both; }
+    .hero__actions  { animation: fadeUp var(--duration-slow) var(--ease-editorial) 0.7s both; }
+    .hero__meta     { animation: fadeUp var(--duration-slow) var(--ease-editorial) 0.85s both; }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================================
+       NAVIGATION
+       ================================================================ -->
+  <header class="nav" id="main-nav" role="banner">
+    <div class="container">
+      <div class="nav__inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="nav__logo" aria-label="Studio Gobo — Naslovna strana">
+          <span class="nav__logo-name">Studio Gobo</span>
+          <span class="nav__logo-tagline">Foto &amp; Video Studio</span>
+        </a>
+
+        <!-- Main navigation links -->
+        <nav class="nav__links" aria-label="Glavna navigacija">
+          <a href="index.html"    class="nav__link nav__link--active">Početna</a>
+          <a href="oprema.html"   class="nav__link">Prostor &amp; Oprema</a>
+          <a href="panorama.html" class="nav__link">Panorama</a>
+          <a href="portfolio.html" class="nav__link">Portfolio</a>
+          <a href="price.html"    class="nav__link">Cenovnik</a>
+          <a href="feedback.html" class="nav__link">Utisci</a>
+          <a href="kontakt.html"  class="nav__link">Kontakt</a>
+          <a href="kontakt.html#rezervacija" class="btn btn--nav nav__cta">Rezerviši Studio</a>
+        </nav>
+
+        <!-- Mobile hamburger toggle -->
+        <button class="nav__toggle" id="nav-toggle" aria-label="Otvori meni" aria-expanded="false" aria-controls="main-nav">
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+
+  <main id="main-content">
+
+    <!-- ================================================================
+         HERO
+         ================================================================ -->
+    <section class="hero" aria-labelledby="hero-title">
+
+      <!-- Background image -->
+      <div class="hero__bg" aria-hidden="true">
+        <!-- Replace src with your actual studio image -->
+        <div class="hero__bg-placeholder">
+          <span class="hero__bg-placeholder-text">Hero fotografija studija</span>
+        </div>
+        <!--
+        <img
+          src="assets/placeholders/hero-studio.jpg"
+          alt=""
+          class="hero__bg-img"
+          loading="eager"
+          fetchpriority="high"
+        />
+        -->
+      </div>
+
+      <!-- Content -->
+      <div class="hero__content">
+        <div class="container">
+          <div class="hero__inner">
+
+            <!-- Left: headline + CTA -->
+            <div class="hero__text">
+              <p class="hero__label">
+                <span class="hero__label-dot" aria-hidden="true"></span>
+                Profesionalni Foto Studio — Novi Sad
+              </p>
+
+              <h1 class="hero__title" id="hero-title">
+                Prostor koji<br />
+                <em>inspiriše</em><br />
+                svaki kadar
+              </h1>
+
+              <p class="hero__subtitle">
+                Studio Gobo pruža vrhunski opremljen prostor sa belom cikloramom,
+                dnevnim svetlom i premium rekvizitima — sve što vam je potrebno
+                za savršenu sesiju.
+              </p>
+
+              <div class="hero__actions">
+                <a href="kontakt.html#rezervacija" class="btn btn--primary">
+                  Rezerviši Termin
+                  <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <a href="panorama.html" class="btn btn--ghost">
+                  Pogledaj Studio
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: stats panel -->
+            <aside class="hero__meta" aria-label="Ključne informacije o studiju">
+              <div class="hero__meta-item">
+                <p class="hero__meta-value">320<span style="font-size:1.5rem">m²</span></p>
+                <p class="hero__meta-label">Površina studija</p>
+              </div>
+              <div class="hero__meta-item">
+                <p class="hero__meta-value">8+</p>
+                <p class="hero__meta-label">Scena i ambijenta</p>
+              </div>
+              <div class="hero__meta-item">
+                <p class="hero__meta-value">24h</p>
+                <p class="hero__meta-label">Dostupno zakupom</p>
+              </div>
+            </aside>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll cue -->
+      <div class="hero__scroll" aria-hidden="true">
+        <div class="hero__scroll-line"></div>
+        <span>Skroluji</span>
+      </div>
+
+    </section>
+
+
+    <!-- ================================================================
+         INTRO STRIP — 3 propositions
+         ================================================================ -->
+    <section class="intro" aria-label="Naše prednosti">
+      <div class="container">
+        <div class="intro__inner">
+
+          <div class="intro__item">
+            <div class="intro__item-icon" aria-hidden="true">
+              <!-- Aperture icon -->
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="18" cy="18" r="14"/>
+                <circle cx="18" cy="18" r="5"/>
+                <line x1="18" y1="4" x2="18" y2="13"/>
+                <line x1="30.1" y1="12" x2="22.3" y2="16.5"/>
+                <line x1="30.1" y1="24" x2="22.3" y2="19.5"/>
+                <line x1="18" y1="32" x2="18" y2="23"/>
+                <line x1="5.9" y1="24" x2="13.7" y2="19.5"/>
+                <line x1="5.9" y1="12" x2="13.7" y2="16.5"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="intro__item-title">Profesionalna Rasveta</h3>
+              <p class="intro__item-text">
+                Kompletni Profoto sistemi, stalni LED paneli i mogućnost rada
+                sa prirodnim dnevnim svetlom kroz plafonske prozore.
+              </p>
+            </div>
+          </div>
+
+          <div class="intro__item">
+            <div class="intro__item-icon" aria-hidden="true">
+              <!-- Layout/grid icon -->
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="4" y="4" width="13" height="13" rx="2"/>
+                <rect x="19" y="4" width="13" height="13" rx="2"/>
+                <rect x="4" y="19" width="13" height="13" rx="2"/>
+                <rect x="19" y="19" width="13" height="13" rx="2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="intro__item-title">Raznovrsni Ambijenti</h3>
+              <p class="intro__item-text">
+                Bela ciklorama, drvene grede, vintage nameštaj, industrijski
+                detalji — sve u jednom prostoru, bez potrebe za lokacijama.
+              </p>
+            </div>
+          </div>
+
+          <div class="intro__item">
+            <div class="intro__item-icon" aria-hidden="true">
+              <!-- Calendar icon -->
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="4" y="6" width="28" height="26" rx="3"/>
+                <line x1="4" y1="14" x2="32" y2="14"/>
+                <line x1="12" y1="3" x2="12" y2="9"/>
+                <line x1="24" y1="3" x2="24" y2="9"/>
+                <line x1="10" y1="20" x2="10" y2="20" stroke-linecap="round" stroke-width="2.5"/>
+                <line x1="18" y1="20" x2="18" y2="20" stroke-linecap="round" stroke-width="2.5"/>
+                <line x1="26" y1="20" x2="26" y2="20" stroke-linecap="round" stroke-width="2.5"/>
+                <line x1="10" y1="27" x2="10" y2="27" stroke-linecap="round" stroke-width="2.5"/>
+                <line x1="18" y1="27" x2="18" y2="27" stroke-linecap="round" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="intro__item-title">Fleksibilno Zakupljivanje</h3>
+              <p class="intro__item-text">
+                Satno, polodnevno ili celodnevno iznajmljivanje. Prilagođavamo
+                se vašim potrebama — od solo sesija do produkcijskih timova.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         SPACE PREVIEW — preview of oprema.html
+         ================================================================ -->
+    <section class="space" aria-labelledby="space-title">
+      <div class="container">
+        <div class="space__inner">
+
+          <!-- Media: studio photos -->
+          <div class="space__media">
+            <figure class="space__media-main">
+              <!-- Replace with actual studio image -->
+              <div class="img-placeholder" style="aspect-ratio:4/5;">
+                <span class="img-placeholder__text">Fotografija studija — ciklorama</span>
+              </div>
+              <!--
+              <img
+                src="assets/placeholders/studio-cyclorama.jpg"
+                alt="Bela ciklorama u Studio Gobo"
+                loading="lazy"
+              />
+              -->
+            </figure>
+
+            <!-- Floating secondary image -->
+            <figure class="space__media-thumb">
+              <div class="img-placeholder" style="aspect-ratio:1/1; min-height:unset;">
+                <span class="img-placeholder__text" style="font-size:0.6rem;">Detalj entrijera</span>
+              </div>
+              <!--
+              <img
+                src="assets/placeholders/studio-detail.jpg"
+                alt="Vintage nameštaj u studiju"
+                loading="lazy"
+              />
+              -->
+            </figure>
+
+            <div class="space__media-badge" aria-hidden="true">Novi Sad</div>
+          </div>
+
+          <!-- Content -->
+          <div class="space__content">
+            <span class="section-label">Prostor &amp; Oprema</span>
+
+            <h2 class="space__title" id="space-title">
+              Studio stvoren<br />
+              za <em>savršenu</em> fotografiju
+            </h2>
+
+            <p class="space__text">
+              Na površini od 320 m², Studio Gobo spaja tehničku perfekciju
+              i estetsku raznolikost. Svaki kutak prostora osmišljen je
+              tako da fotografima i brendovima pruži maksimalnu kreativnu slobodu.
+            </p>
+
+            <ul class="space__features" aria-label="Karakteristike studija">
+              <li class="space__feature">
+                <span class="space__feature-dot" aria-hidden="true"></span>
+                Bela ciklorama (7m × 12m)
+              </li>
+              <li class="space__feature">
+                <span class="space__feature-dot" aria-hidden="true"></span>
+                Profoto B10 sistemi
+              </li>
+              <li class="space__feature">
+                <span class="space__feature-dot" aria-hidden="true"></span>
+                Vintage i industrijski ambijenti
+              </li>
+              <li class="space__feature">
+                <span class="space__feature-dot" aria-hidden="true"></span>
+                Stalni LED paneli (Aputure)
+              </li>
+              <li class="space__feature">
+                <span class="space__feature-dot" aria-hidden="true"></span>
+                Plafonski prozori — dnevno svetlo
+              </li>
+              <li class="space__feature">
+                <span class="space__feature-dot" aria-hidden="true"></span>
+                Garderober i šminkernica
+              </li>
+              <li class="space__feature">
+                <span class="space__feature-dot" aria-hidden="true"></span>
+                Brzi WiFi i klima uređaj
+              </li>
+              <li class="space__feature">
+                <span class="space__feature-dot" aria-hidden="true"></span>
+                Parking ispred objekta
+              </li>
+            </ul>
+
+            <a href="oprema.html" class="btn btn--outline">
+              Detaljno o prostoru
+              <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         PORTFOLIO PREVIEW — preview of portfolio.html
+         ================================================================ -->
+    <section class="portfolio-preview" aria-labelledby="portfolio-title">
+      <div class="container">
+
+        <header class="portfolio-preview__header">
+          <div>
+            <span class="section-label">Portfolio</span>
+            <h2 class="portfolio-preview__title" id="portfolio-title">
+              Radovi koji su<br />
+              nastali <em>ovde</em>
+            </h2>
+          </div>
+          <a href="portfolio.html" class="btn btn--outline">
+            Ceo portfolio
+            <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </header>
+
+        <!-- Image grid -->
+        <div class="portfolio-preview__grid" role="list" aria-label="Portfolio preview">
+
+          <article class="portfolio-preview__item" role="listitem">
+            <div class="portfolio-preview__img">
+              <div class="img-placeholder" style="aspect-ratio:3/4;">
+                <span class="img-placeholder__text">Modni editorial</span>
+              </div>
+            </div>
+            <div class="portfolio-preview__overlay" aria-hidden="true">
+              <span class="portfolio-preview__tag">Modni Editorial</span>
+            </div>
+          </article>
+
+          <article class="portfolio-preview__item" role="listitem">
+            <div class="portfolio-preview__img">
+              <div class="img-placeholder" style="aspect-ratio:4/3;">
+                <span class="img-placeholder__text">Produkt fotografija</span>
+              </div>
+            </div>
+            <div class="portfolio-preview__overlay" aria-hidden="true">
+              <span class="portfolio-preview__tag">Produkt Fotografija</span>
+            </div>
+          </article>
+
+          <article class="portfolio-preview__item" role="listitem">
+            <div class="portfolio-preview__img">
+              <div class="img-placeholder" style="aspect-ratio:4/3;">
+                <span class="img-placeholder__text">Portret sesija</span>
+              </div>
+            </div>
+            <div class="portfolio-preview__overlay" aria-hidden="true">
+              <span class="portfolio-preview__tag">Portretna Fotografija</span>
+            </div>
+          </article>
+
+          <article class="portfolio-preview__item" role="listitem">
+            <div class="portfolio-preview__img">
+              <div class="img-placeholder" style="aspect-ratio:4/3;">
+                <span class="img-placeholder__text">Brendirani sadržaj</span>
+              </div>
+            </div>
+            <div class="portfolio-preview__overlay" aria-hidden="true">
+              <span class="portfolio-preview__tag">Brendirani Sadržaj</span>
+            </div>
+          </article>
+
+          <article class="portfolio-preview__item" role="listitem">
+            <div class="portfolio-preview__img">
+              <div class="img-placeholder" style="aspect-ratio:4/3;">
+                <span class="img-placeholder__text">Video produkcija</span>
+              </div>
+            </div>
+            <div class="portfolio-preview__overlay" aria-hidden="true">
+              <span class="portfolio-preview__tag">Video Produkcija</span>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         PRICING PREVIEW — teaser for price.html
+         ================================================================ -->
+    <section class="pricing-preview" aria-labelledby="pricing-title">
+      <div class="container">
+
+        <header class="pricing-preview__header">
+          <span class="pricing-preview__label">Cenovnik</span>
+          <h2 class="pricing-preview__title" id="pricing-title">
+            Transparentne cene,<br />
+            <em>bez skrivenih troškova</em>
+          </h2>
+        </header>
+
+        <div class="pricing-preview__grid">
+
+          <!-- Card 1: Hourly -->
+          <article class="pricing-card">
+            <p class="pricing-card__type">Satno zakupljivanje</p>
+            <p class="pricing-card__price">3.500 <span style="font-size:1.2rem">RSD</span></p>
+            <p class="pricing-card__period">po satu · min. 2 sata</p>
+            <div class="pricing-card__divider" aria-hidden="true"></div>
+            <ul class="pricing-card__features">
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-check" aria-hidden="true">✓</span>
+                Pristup svim ambijentima
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-check" aria-hidden="true">✓</span>
+                Osnovna rasveta uključena
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-check" aria-hidden="true">✓</span>
+                WiFi i klima
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card 2: Half-day (featured) -->
+          <article class="pricing-card pricing-card--featured">
+            <span class="pricing-card__badge">Najpopularnije</span>
+            <p class="pricing-card__type">Polodnevno zakupljivanje</p>
+            <p class="pricing-card__price">12.000 <span style="font-size:1.2rem">RSD</span></p>
+            <p class="pricing-card__period">4 sata · idealno za editorijale</p>
+            <div class="pricing-card__divider" aria-hidden="true"></div>
+            <ul class="pricing-card__features">
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-check" aria-hidden="true">✓</span>
+                Sve iz satnog paketa
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-check" aria-hidden="true">✓</span>
+                Profoto sistem uključen
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-check" aria-hidden="true">✓</span>
+                Garderober dostupan
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-check" aria-hidden="true">✓</span>
+                Prioritetna podrška
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card 3: Full day -->
+          <article class="pricing-card">
+            <p class="pricing-card__type">Celodnevno zakupljivanje</p>
+            <p class="pricing-card__price">22.000 <span style="font-size:1.2rem">RSD</span></p>
+            <p class="pricing-card__period">8 sati · za velike produkcije</p>
+            <div class="pricing-card__divider" aria-hidden="true"></div>
+            <ul class="pricing-card__features">
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-check" aria-hidden="true">✓</span>
+                Sve iz polodnevnog paketa
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-check" aria-hidden="true">✓</span>
+                LED Aputure sistemi
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-check" aria-hidden="true">✓</span>
+                Asistent na raspolaganju
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__feature-check" aria-hidden="true">✓</span>
+                Popust na sledeće rezervacije
+              </li>
+            </ul>
+          </article>
+
+        </div>
+
+        <div class="pricing-preview__cta">
+          <a href="price.html" class="btn btn--primary">
+            Pogledaj kompletan cenovnik
+            <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <p class="pricing-preview__cta-note">Cene su informativnog karaktera · PDV nije uključen · Popusti za stalne klijente</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         QUOTE STRIP
+         ================================================================ -->
+    <section class="quote-strip" aria-label="Klijentski utisak">
+      <div class="container">
+        <span class="quote-strip__mark" aria-hidden="true">&ldquo;</span>
+        <blockquote>
+          <p class="quote-strip__text">
+            Studio Gobo je jedino mesto u Novom Sadu gde sve što vam treba
+            za profesionalnu produkciju stoji na jednom mestu. Atmosfera
+            inspiriše, a tim je uvek spreman da pomogne.
+          </p>
+          <footer>
+            <cite class="quote-strip__author">Marija Nikolić — Modni Fotograf</cite>
+          </footer>
+        </blockquote>
+        <br />
+        <a href="feedback.html" class="btn btn--outline" style="margin-top:var(--space-6)">
+          Svi utisci klijenata
+          <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer__main">
+
+        <!-- Brand column -->
+        <div class="footer__brand">
+          <p class="footer__logo">Studio Gobo</p>
+          <p class="footer__tagline">
+            Profesionalni foto i video studio u Novom Sadu.
+            Vaše vizije, naš prostor — zajedno stvaramo nešto posebno.
+          </p>
+
+          <nav class="footer__social" aria-label="Društvene mreže">
+            <!-- Instagram -->
+            <a href="#" class="footer__social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" class="footer__social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <!-- TikTok -->
+            <a href="#" class="footer__social-link" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+              </svg>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Navigation column -->
+        <div class="footer__col">
+          <h3 class="footer__col-title">Navigacija</h3>
+          <nav class="footer__links" aria-label="Footer navigacija">
+            <a href="index.html"     class="footer__link">Početna</a>
+            <a href="oprema.html"    class="footer__link">Prostor &amp; Oprema</a>
+            <a href="panorama.html"  class="footer__link">Virtualna Panorama</a>
+            <a href="portfolio.html" class="footer__link">Portfolio</a>
+            <a href="price.html"     class="footer__link">Cenovnik</a>
+            <a href="feedback.html"  class="footer__link">Utisci</a>
+            <a href="kontakt.html"   class="footer__link">Kontakt &amp; Rezervacija</a>
+          </nav>
+        </div>
+
+        <!-- Hours column -->
+        <div class="footer__col">
+          <h3 class="footer__col-title">Radno vreme</h3>
+          <dl class="footer__hours">
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Pon – Pet</dt>
+              <dd>08:00 – 22:00</dd>
+            </div>
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Subota</dt>
+              <dd>09:00 – 20:00</dd>
+            </div>
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Nedjelja</dt>
+              <dd>Po dogovoru</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Contact column -->
+        <div class="footer__col">
+          <h3 class="footer__col-title">Kontakt</h3>
+          <address class="footer__address">
+            Ulica Studenskih brigada 12<br />
+            21000 Novi Sad, Srbija<br />
+            <br />
+            <a href="tel:+38121000000" class="footer__link">+381 21 000 000</a><br />
+            <a href="mailto:info@studiogobo.rs" class="footer__link">info@studiogobo.rs</a>
+          </address>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer__bottom">
+        <p class="footer__copy">
+          &copy; <span id="current-year"></span> Studio Gobo. Sva prava zadržana.
+        </p>
+        <nav class="footer__bottom-links" aria-label="Pravne stranice">
+          <a href="#" class="footer__bottom-link">Politika privatnosti</a>
+          <a href="#" class="footer__bottom-link">Uslovi korišćenja</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       JAVASCRIPT
+       ================================================================ -->
+  <script src="js/main.js"></script>
+  <script>
+    /* ── Inline bootstrap scripts ─────────────────────────────────── */
+
+    // 1. Nav: add --scrolled class on scroll
+    (function () {
+      const nav = document.getElementById('main-nav');
+      if (!nav) return;
+
+      const onScroll = () => {
+        nav.classList.toggle('nav--scrolled', window.scrollY > 40);
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll(); // run once on load
+    })();
+
+
+    // 2. Mobile nav toggle
+    (function () {
+      const toggle = document.getElementById('nav-toggle');
+      const nav    = document.getElementById('main-nav');
+      if (!toggle || !nav) return;
+
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('nav--open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      // Close on link click
+      nav.querySelectorAll('.nav__link').forEach(link => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('nav--open');
+          toggle.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+
+      // Close on outside click
+      document.addEventListener('click', (e) => {
+        if (!nav.contains(e.target)) {
+          nav.classList.remove('nav--open');
+          toggle.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
+      });
+    })();
+
+
+    // 3. Footer year
+    (function () {
+      const el = document.getElementById('current-year');
+      if (el) el.textContent = new Date().getFullYear();
+    })();
+
+
+    // 4. Scroll-reveal — lightweight IntersectionObserver
+    (function () {
+      const style = document.createElement('style');
+      style.textContent = `
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .reveal--visible { opacity: 1; transform: none; }
+      `;
+      document.head.appendChild(style);
+
+      const targets = document.querySelectorAll(
+        '.intro__item, .space__content, .space__media, .portfolio-preview__item, .pricing-card, .quote-strip blockquote'
+      );
+
+      targets.forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = `${(i % 4) * 80}ms`;
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('reveal--visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      targets.forEach(el => observer.observe(el));
+    })();
+
+  </script>
+
+</body>
+</html>

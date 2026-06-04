@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Utisci klijenata Studio Gobo — Pročitajte recenzije fotografa, brendova i privatnih klijenata koji su zakupili naš profesionalni foto studio u Novom Sadu." />
+
+  <title>Utisci Klijenata — Studio Gobo</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    /* ====================================================
+       FEEDBACK.HTML — Page-specific styles
+       ==================================================== */
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ── Page hero ──────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: var(--container-padding);
+      width: 48px;
+      height: 2px;
+      background-color: var(--color-accent);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-8);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      color: var(--color-text-muted);
+    }
+
+    .breadcrumb__link {
+      color: var(--color-text-muted);
+      transition: color var(--duration-base) var(--ease-default);
+    }
+
+    .breadcrumb__link:hover { color: var(--color-accent); }
+    .breadcrumb__sep { opacity: 0.4; }
+
+    /* ── Ocena u hero-u ─────────────────────────────────── */
+    .hero-rating {
+      display: flex;
+      align-items: center;
+      gap: var(--space-10);
+      margin-top: var(--space-10);
+      padding-top: var(--space-8);
+      border-top: 1px solid var(--color-border-light);
+      flex-wrap: wrap;
+    }
+
+    .hero-score {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-3);
+    }
+
+    .hero-score__number {
+      font-family: var(--font-serif);
+      font-size: var(--text-6xl);
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-primary);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-score__max {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-muted);
+    }
+
+    .hero-score__meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    /* Zvezdice u hero-u */
+    .stars {
+      display: flex;
+      gap: 3px;
+    }
+
+    .star {
+      color: var(--color-accent);
+    }
+
+    .star svg {
+      display: block;
+    }
+
+    .star--half { opacity: 0.5; }
+    .star--empty { opacity: 0.2; }
+
+    .hero-score__label {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    /* Distribucija ocena — mini bar chart */
+    .rating-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      min-width: 220px;
+    }
+
+    .rating-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .rating-bar__label {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      width: 36px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .rating-bar__track {
+      flex: 1;
+      height: 6px;
+      background-color: var(--color-border-light);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .rating-bar__fill {
+      height: 100%;
+      background-color: var(--color-accent);
+      border-radius: var(--radius-full);
+      transition: width var(--duration-slow) var(--ease-editorial);
+    }
+
+    .rating-bar__count {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      width: 24px;
+      flex-shrink: 0;
+    }
+
+    /* Hero stats */
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .hero-stat {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2);
+    }
+
+    .hero-stat__value {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-primary);
+      line-height: 1;
+    }
+
+    .hero-stat__label {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+
+    /* ================================================================
+       MASONRY GRID SA RECENZIJAMA
+       ================================================================ */
+    .reviews-section {
+      background-color: var(--color-bg-primary);
+      padding-block: var(--space-16) var(--space-24);
+    }
+
+    /* CSS columns masonry */
+    .reviews-masonry {
+      columns: 3;
+      column-gap: var(--space-5);
+    }
+
+    /* Jedna kartica recenzije */
+    .review-card {
+      break-inside: avoid;
+      margin-bottom: var(--space-5);
+      background-color: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-7);
+      position: relative;
+      transition:
+        transform   var(--duration-base) var(--ease-spring),
+        box-shadow  var(--duration-base) var(--ease-default),
+        border-color var(--duration-base) var(--ease-default);
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-border-accent);
+    }
+
+    /* Istaknuta (featured) kartica — veća, drugačija pozadina */
+    .review-card--featured {
+      background-color: var(--color-bg-card);
+      border-color: var(--color-border);
+      padding: var(--space-9);
+    }
+
+    /* Dekorativni navodnik */
+    .review-card__quote-mark {
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      line-height: 0.6;
+      color: var(--color-accent);
+      opacity: 0.25;
+      margin-bottom: var(--space-4);
+      display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .review-card--featured .review-card__quote-mark {
+      font-size: 5rem;
+      opacity: 0.3;
+    }
+
+    /* Zvezdice na kartici */
+    .review-card__stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: var(--space-5);
+    }
+
+    .review-card__stars .star svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .review-card--featured .review-card__stars .star svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Tekst utiska */
+    .review-card__text {
+      font-family: var(--font-serif);
+      font-size: var(--text-base);
+      font-style: italic;
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-primary);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-6);
+    }
+
+    .review-card--featured .review-card__text {
+      font-size: var(--text-lg);
+    }
+
+    /* Autor */
+    .review-card__author {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin-top: auto;
+    }
+
+    /* Avatar krug — inicijali ili slika */
+    .review-card__avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-inverse);
+      user-select: none;
+      overflow: hidden;
+    }
+
+    /* Jedinstvene boje avatara po broju kartice */
+    .review-card:nth-child(5n+1) .review-card__avatar { background-color: #7a7068; }
+    .review-card:nth-child(5n+2) .review-card__avatar { background-color: #8a7d72; }
+    .review-card:nth-child(5n+3) .review-card__avatar { background-color: #6e6358; }
+    .review-card:nth-child(5n+4) .review-card__avatar { background-color: #948578; }
+    .review-card:nth-child(5n+5) .review-card__avatar { background-color: #7e7268; }
+
+    .review-card__author-info {}
+
+    .review-card__name {
+      font-size: var(--text-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+      margin-bottom: 2px;
+    }
+
+    .review-card__role {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    /* Tag (tip saradnje) */
+    .review-card__tag {
+      margin-left: auto;
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-accent);
+      background-color: var(--color-accent-subtle);
+      border: 1px solid var(--color-border-accent);
+      border-radius: var(--radius-full);
+      padding: 3px var(--space-3);
+      white-space: nowrap;
+      font-weight: var(--font-weight-medium);
+      flex-shrink: 0;
+    }
+
+    /* Datum recenzije */
+    .review-card__date {
+      font-size: var(--text-2xs);
+      color: var(--color-text-muted);
+      letter-spacing: var(--tracking-wide);
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    /* Google / Platform badge */
+    .review-card__platform {
+      position: absolute;
+      top: var(--space-5);
+      right: var(--space-5);
+      width: 22px;
+      height: 22px;
+      opacity: 0.35;
+      transition: opacity var(--duration-base) var(--ease-default);
+    }
+
+    .review-card:hover .review-card__platform { opacity: 0.55; }
+
+
+    /* ================================================================
+       LOGOS / BRENDOVI KOJI SU KORISTILI STUDIO
+       ================================================================ */
+    .brands-strip {
+      background-color: var(--color-bg-secondary);
+      padding-block: var(--space-12);
+      border-top: 1px solid var(--color-border-light);
+      border-bottom: 1px solid var(--color-border-light);
+      text-align: center;
+    }
+
+    .brands-strip__label {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-8);
+    }
+
+    .brands-strip__logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-10);
+      flex-wrap: wrap;
+    }
+
+    /* Placeholder logotipi kao tekst u serif-u */
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-muted);
+      letter-spacing: 0.06em;
+      opacity: 0.55;
+      transition:
+        opacity var(--duration-base) var(--ease-default),
+        color   var(--duration-base) var(--ease-default);
+      user-select: none;
+    }
+
+    .brand-logo:hover {
+      opacity: 0.85;
+      color: var(--color-text-secondary);
+    }
+
+
+    /* ================================================================
+       SEKCIJA "OSTAVI UTISAK"
+       ================================================================ */
+    .leave-review {
+      background-color: var(--color-bg-primary);
+      padding-block: var(--space-24);
+    }
+
+    .leave-review__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+      align-items: center;
+    }
+
+    .leave-review__text {}
+
+    .leave-review__title {
+      font-family: var(--font-serif);
+      font-size: var(--text-4xl);
+      font-weight: var(--font-weight-light);
+      line-height: var(--leading-snug);
+      letter-spacing: -0.01em;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-5);
+    }
+
+    .leave-review__title em {
+      font-style: italic;
+      color: var(--color-text-secondary);
+    }
+
+    .leave-review__desc {
+      font-size: var(--text-base);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-8);
+      max-width: 440px;
+    }
+
+    .leave-review__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    /* Desna strana — vizuelni akcenat */
+    .leave-review__visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-6);
+      background-color: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-xl);
+      padding: var(--space-12) var(--space-10);
+      text-align: center;
+    }
+
+    .leave-review__big-stars {
+      display: flex;
+      gap: var(--space-3);
+    }
+
+    .leave-review__big-stars .star svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .leave-review__visual-score {
+      font-family: var(--font-serif);
+      font-size: var(--text-5xl);
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-primary);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .leave-review__visual-sub {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .leave-review__visual-count {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .leave-review__platforms {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .platform-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-5);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      color: var(--color-text-secondary);
+      background-color: var(--color-bg-primary);
+      text-decoration: none;
+      transition:
+        border-color     var(--duration-base) var(--ease-default),
+        color            var(--duration-base) var(--ease-default),
+        background-color var(--duration-base) var(--ease-default),
+        transform        var(--duration-fast) var(--ease-spring);
+    }
+
+    .platform-btn:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      background-color: var(--color-accent-subtle);
+      transform: translateY(-2px);
+    }
+
+    .platform-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+
+    /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .reviews-masonry    { columns: 2; }
+      .hero-rating        { gap: var(--space-8); }
+    }
+
+    @media (max-width: 768px) {
+      .reviews-masonry    { columns: 1; }
+      .hero-rating        { flex-direction: column; gap: var(--space-8); }
+      .hero-score__number { font-size: var(--text-5xl); }
+      .rating-bars        { min-width: 100%; }
+      .leave-review__inner { grid-template-columns: 1fr; }
+      .leave-review__title { font-size: var(--text-3xl); }
+      .brands-strip__logos { gap: var(--space-6); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================================
+       NAVIGATION
+       ================================================================ -->
+  <header class="nav nav--solid" id="main-nav" role="banner">
+    <div class="container">
+      <div class="nav__inner">
+
+        <a href="index.html" class="nav__logo" aria-label="Studio Gobo — Naslovna strana">
+          <span class="nav__logo-name">Studio Gobo</span>
+          <span class="nav__logo-tagline">Foto &amp; Video Studio</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Glavna navigacija">
+          <a href="index.html"     class="nav__link">Početna</a>
+          <a href="oprema.html"    class="nav__link">Prostor &amp; Oprema</a>
+          <a href="panorama.html"  class="nav__link">Panorama</a>
+          <a href="portfolio.html" class="nav__link">Portfolio</a>
+          <a href="price.html"     class="nav__link">Cenovnik</a>
+          <a href="feedback.html"  class="nav__link nav__link--active" aria-current="page">Utisci</a>
+          <a href="kontakt.html"   class="nav__link">Kontakt</a>
+          <a href="kontakt.html#rezervacija" class="btn btn--nav nav__cta">Rezerviši Studio</a>
+        </nav>
+
+        <button class="nav__toggle" id="nav-toggle" aria-label="Otvori meni" aria-expanded="false">
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+
+  <main id="main-content">
+
+    <!-- ================================================================
+         PAGE HERO
+         ================================================================ -->
+    <section class="page-hero" aria-labelledby="feedback-page-title">
+      <div class="container">
+
+        <nav class="breadcrumb" aria-label="Putanja">
+          <a href="index.html" class="breadcrumb__link">Početna</a>
+          <span class="breadcrumb__sep" aria-hidden="true">›</span>
+          <span>Utisci</span>
+        </nav>
+
+        <p class="page-hero__label">Reči Naših Klijenata</p>
+
+        <h1 class="page-hero__title" id="feedback-page-title">
+          Utisci Naših Klijenata
+        </h1>
+
+        <p class="page-hero__subtitle">
+          Više od 120 projekata, 48 fotografa i timova, brendova
+          i privatnih klijenata koji su izabrali Studio Gobo kao
+          svoju kreativnu bazu. Ovo su njihove reči.
+        </p>
+
+        <!-- Ocena i distribucija -->
+        <div class="hero-rating" aria-label="Ukupna ocena studija">
+
+          <!-- Velika ocena -->
+          <div class="hero-score">
+            <span class="hero-score__number" aria-label="4 tačka 9">4.9</span>
+            <div class="hero-score__meta">
+              <div class="stars" aria-label="4 i po zvezdice od 5">
+                <span class="star" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </span>
+                <span class="star" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </span>
+                <span class="star" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </span>
+                <span class="star" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </span>
+                <span class="star star--half" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </span>
+              </div>
+              <p class="hero-score__label">Prosečna ocena · 84 recenzije</p>
+            </div>
+          </div>
+
+          <!-- Bar chart distribucija -->
+          <div class="rating-bars" aria-label="Distribucija ocena">
+            <div class="rating-bar">
+              <span class="rating-bar__label">5 ★</span>
+              <div class="rating-bar__track" role="progressbar" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100" aria-label="91% petice">
+                <div class="rating-bar__fill" style="width: 91%"></div>
+              </div>
+              <span class="rating-bar__count">76</span>
+            </div>
+            <div class="rating-bar">
+              <span class="rating-bar__label">4 ★</span>
+              <div class="rating-bar__track" role="progressbar" aria-valuenow="8" aria-valuemin="0" aria-valuemax="100" aria-label="8% četvorke">
+                <div class="rating-bar__fill" style="width: 8%"></div>
+              </div>
+              <span class="rating-bar__count">7</span>
+            </div>
+            <div class="rating-bar">
+              <span class="rating-bar__label">3 ★</span>
+              <div class="rating-bar__track" role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="100" aria-label="1% trojke">
+                <div class="rating-bar__fill" style="width: 1%"></div>
+              </div>
+              <span class="rating-bar__count">1</span>
+            </div>
+            <div class="rating-bar">
+              <span class="rating-bar__label">2 ★</span>
+              <div class="rating-bar__track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="0% dvojke">
+                <div class="rating-bar__fill" style="width: 0%"></div>
+              </div>
+              <span class="rating-bar__count">0</span>
+            </div>
+            <div class="rating-bar">
+              <span class="rating-bar__label">1 ★</span>
+              <div class="rating-bar__track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="0% jedinice">
+                <div class="rating-bar__fill" style="width: 0%"></div>
+              </div>
+              <span class="rating-bar__count">0</span>
+            </div>
+          </div>
+
+          <!-- Statistike -->
+          <div class="hero-stats" aria-label="Statistike studija">
+            <div class="hero-stat">
+              <span class="hero-stat__value">120+</span>
+              <span class="hero-stat__label">Projekata</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__value">48</span>
+              <span class="hero-stat__label">Fotografa &amp; timova</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__value">3 god.</span>
+              <span class="hero-stat__label">Na tržištu</span>
+            </div>
+          </div>
+
+        </div><!-- /hero-rating -->
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         BRENDOVI KOJI SU KORISTILI STUDIO
+         ================================================================ -->
+    <div class="brands-strip" aria-label="Brendovi i klijenti koji su koristili Studio Gobo">
+      <div class="container">
+        <p class="brands-strip__label">Poverenje brendova &amp; fotografa</p>
+        <div class="brands-strip__logos" role="list">
+          <span class="brand-logo" role="listitem">Atelier Nord</span>
+          <span class="brand-logo" role="listitem">Lumine Studio</span>
+          <span class="brand-logo" role="listitem">Forma &amp; Stil</span>
+          <span class="brand-logo" role="listitem">Noir Collective</span>
+          <span class="brand-logo" role="listitem">Vesna Design</span>
+          <span class="brand-logo" role="listitem">Raw Frame</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ================================================================
+         MASONRY GRID RECENZIJA
+         ================================================================ -->
+    <section class="reviews-section" aria-labelledby="reviews-title">
+      <div class="container">
+
+        <h2 id="reviews-title" class="sr-only">Recenzije klijenata</h2>
+
+        <div class="reviews-masonry" role="list">
+
+
+          <!-- ── FEATURED 1 ──────────────────────────────── -->
+          <article class="review-card review-card--featured reveal" role="listitem">
+            <!-- Google SVG placeholder -->
+            <svg class="review-card__platform" viewBox="0 0 24 24" aria-label="Google recenzija">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+
+            <span class="review-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="review-card__stars" aria-label="5 zvezdica">
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            </div>
+
+            <p class="review-card__text">
+              Studio Gobo je jedino mesto u regionu gde možete dobiti sve na jednom mestu —
+              bela ciklorama, vintage ambijentu, profesionalna Profoto rasveta i ekipa
+              koja zaista razume šta fotograf treba. Snimali smo jesenji lookbook za Atelier Nord
+              i rezultati su premašili sva očekivanja. Vracamo se sigurno.
+            </p>
+
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">MJ</div>
+              <div class="review-card__author-info">
+                <p class="review-card__name">Milica Jovanović</p>
+                <p class="review-card__role">Kreativna direktorka · Atelier Nord</p>
+              </div>
+              <span class="review-card__tag">Modni Editorial</span>
+            </div>
+
+            <p class="review-card__date">Oktobar 2024.</p>
+          </article>
+
+
+          <!-- ── STANDARD 1 ──────────────────────────────── -->
+          <article class="review-card reveal" role="listitem">
+            <span class="review-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="review-card__stars" aria-label="5 zvezdica">
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            </div>
+
+            <p class="review-card__text">
+              Zakupila sam studio za poslovni portret i bila sam oduševljena
+              kako je prostor fleksibilan. Za sat vremena promenili smo tri
+              različita svetlosna seta. Profesionalci od prvog do poslednjeg minuta.
+            </p>
+
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">AP</div>
+              <div class="review-card__author-info">
+                <p class="review-card__name">Ana Petrović</p>
+                <p class="review-card__role">HR Menadžerka</p>
+              </div>
+              <span class="review-card__tag">Portret</span>
+            </div>
+
+            <p class="review-card__date">Septembar 2024.</p>
+          </article>
+
+
+          <!-- ── STANDARD 2 ──────────────────────────────── -->
+          <article class="review-card reveal" role="listitem">
+            <span class="review-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="review-card__stars" aria-label="5 zvezdica">
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            </div>
+
+            <p class="review-card__text">
+              Kao fotograf koji stalno traži nove lokacije, Studio Gobo mi je
+              otvorio oči. Dnevno svetlo kroz plafon je ono što sam tražio godinama.
+              Nema više skupih outdoor sesija po lošem vremenu.
+            </p>
+
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">NV</div>
+              <div class="review-card__author-info">
+                <p class="review-card__name">Nikola Vuković</p>
+                <p class="review-card__role">Slobodni fotograf</p>
+              </div>
+              <span class="review-card__tag">Zakup Ciklorame</span>
+            </div>
+
+            <p class="review-card__date">Avgust 2024.</p>
+          </article>
+
+
+          <!-- ── FEATURED 2 ──────────────────────────────── -->
+          <article class="review-card review-card--featured reveal" role="listitem">
+            <svg class="review-card__platform" viewBox="0 0 24 24" aria-label="Google recenzija">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+
+            <span class="review-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="review-card__stars" aria-label="5 zvezdica">
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            </div>
+
+            <p class="review-card__text">
+              Naša agencija je radila tri odvojena projekta u Studio Gobo ove godine —
+              kampanja za nakit, video spot i lookbook za lokalnog dizajnera. Svaki put
+              prostor je bio besprekoran, a komunikacija brza i profesionalna.
+              Preporučujem bez rezerve svima koji traže studio u Novom Sadu.
+            </p>
+
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">SL</div>
+              <div class="review-card__author-info">
+                <p class="review-card__name">Stefan Lazić</p>
+                <p class="review-card__role">Art direktor · Noir Collective</p>
+              </div>
+              <span class="review-card__tag">Više projekata</span>
+            </div>
+
+            <p class="review-card__date">Novembar 2024.</p>
+          </article>
+
+
+          <!-- ── STANDARD 3 ──────────────────────────────── -->
+          <article class="review-card reveal" role="listitem">
+            <span class="review-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="review-card__stars" aria-label="5 zvezdica">
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            </div>
+
+            <p class="review-card__text">
+              Trudničko fotkanje u Studio Gobo je bilo magično iskustvo.
+              Meko dnevno svetlo i topla atmosfera studija su dali savršen
+              ton fotografijama koje ću čuvati zauvek. Fotograf je bio strpljiv
+              i pun razumevanja. Desetka!
+            </p>
+
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">TM</div>
+              <div class="review-card__author-info">
+                <p class="review-card__name">Tamara Milošević</p>
+                <p class="review-card__role">Privatni klijent</p>
+              </div>
+              <span class="review-card__tag">Trudničko</span>
+            </div>
+
+            <p class="review-card__date">Juli 2024.</p>
+          </article>
+
+
+          <!-- ── STANDARD 4 ──────────────────────────────── -->
+          <article class="review-card reveal" role="listitem">
+            <span class="review-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="review-card__stars" aria-label="4 zvezdice">
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star star--empty" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            </div>
+
+            <p class="review-card__text">
+              Odličan studio, oprema je na visokom nivou. Jedina zamerka je
+              što parking ponekad bude zauzet u špic danima, ali smo uvek
+              našli mesto u blizini. Ciklorama je u besprekornomstanju.
+              Definitivno se vraćam.
+            </p>
+
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">DK</div>
+              <div class="review-card__author-info">
+                <p class="review-card__name">Dragan Kovačević</p>
+                <p class="review-card__role">Komercijalni fotograf</p>
+              </div>
+              <span class="review-card__tag">Produkt</span>
+            </div>
+
+            <p class="review-card__date">Jun 2024.</p>
+          </article>
+
+
+          <!-- ── STANDARD 5 ──────────────────────────────── -->
+          <article class="review-card reveal" role="listitem">
+            <span class="review-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="review-card__stars" aria-label="5 zvezdica">
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            </div>
+
+            <p class="review-card__text">
+              Snimali smo muzički spot dva dana zaredom. Ekipa je bila
+              neverovatno fleksibilna sa postavljanjem opreme i promenama
+              scenografije. Prostor je u jednom danu izgledao kao tri
+              potpuno različite lokacije. Bravo!
+            </p>
+
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">JP</div>
+              <div class="review-card__author-info">
+                <p class="review-card__name">Jovana Pejović</p>
+                <p class="review-card__role">Video producentkinja</p>
+              </div>
+              <span class="review-card__tag">Video Produkcija</span>
+            </div>
+
+            <p class="review-card__date">Maj 2024.</p>
+          </article>
+
+
+          <!-- ── FEATURED 3 ──────────────────────────────── -->
+          <article class="review-card review-card--featured reveal" role="listitem">
+            <svg class="review-card__platform" viewBox="0 0 24 24" aria-label="Google recenzija">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+
+            <span class="review-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="review-card__stars" aria-label="5 zvezdica">
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            </div>
+
+            <p class="review-card__text">
+              Forma &amp; Stil sarađuje sa Studio Gobo od prvog dana otvaranja.
+              Svaka sezona donosi nove editorijale i uvek smo zadovoljni.
+              Vintage ambijet sa drvenim gredama je naš zaštitni znak —
+              kupci prepoznaju taj topli estetski identitet koji dolazi
+              upravo iz ovog prostora. Jedini studio kojeg preporučujemo
+              svim partnerima i kolegama dizajnerima.
+            </p>
+
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">KS</div>
+              <div class="review-card__author-info">
+                <p class="review-card__name">Katarina Simić</p>
+                <p class="review-card__role">Osnivačica · Forma &amp; Stil</p>
+              </div>
+              <span class="review-card__tag">Stalni Klijent</span>
+            </div>
+
+            <p class="review-card__date">December 2024.</p>
+          </article>
+
+
+          <!-- ── STANDARD 6 ──────────────────────────────── -->
+          <article class="review-card reveal" role="listitem">
+            <span class="review-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="review-card__stars" aria-label="5 zvezdica">
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            </div>
+
+            <p class="review-card__text">
+              Rezervisao sam studio za prvi put bez prethodnog iskustva sa
+              studijskim snimanjem. Asistent je bio strpljiv, objasnio je
+              sve i pomogao mi da postavim rasvetu. Izašao sam sa fotografijama
+              za koje nisam mislio da mogu da napravim. Neverovatno!
+            </p>
+
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">MI</div>
+              <div class="review-card__author-info">
+                <p class="review-card__name">Marko Ilić</p>
+                <p class="review-card__role">Fotograf početnik</p>
+              </div>
+              <span class="review-card__tag">Zakup Studija</span>
+            </div>
+
+            <p class="review-card__date">April 2024.</p>
+          </article>
+
+
+          <!-- ── STANDARD 7 ──────────────────────────────── -->
+          <article class="review-card reveal" role="listitem">
+            <span class="review-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="review-card__stars" aria-label="5 zvezdica">
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            </div>
+
+            <p class="review-card__text">
+              Iznajmili smo studio za kampanju nakita i rezultati su
+              impresivni. Industrijski ugao sa betonskim zidom i nakit —
+              kontrast koji smo tražili. Tethered shooting direktno na
+              veliki ekran je ubrzao selekciju za 50%.
+            </p>
+
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">LN</div>
+              <div class="review-card__author-info">
+                <p class="review-card__name">Lena Nikolić</p>
+                <p class="review-card__role">Direktor fotografije</p>
+              </div>
+              <span class="review-card__tag">Produkt</span>
+            </div>
+
+            <p class="review-card__date">Mart 2024.</p>
+          </article>
+
+
+          <!-- ── STANDARD 8 ──────────────────────────────── -->
+          <article class="review-card reveal" role="listitem">
+            <span class="review-card__quote-mark" aria-hidden="true">&ldquo;</span>
+
+            <div class="review-card__stars" aria-label="5 zvezdica">
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            </div>
+
+            <p class="review-card__text">
+              Porodično fotkanje koje smo rezervisali za proslavu prvog
+              rođendana naše ćerke. Studio je bio topao, čist i bezbedan
+              za malu decu. Fotografija je autentična i puna emocija.
+              Čuvamo je za ceo život.
+            </p>
+
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">BV</div>
+              <div class="review-card__author-info">
+                <p class="review-card__name">Bojana &amp; Vladimir</p>
+                <p class="review-card__role">Privatni klijenti</p>
+              </div>
+              <span class="review-card__tag">Porodica</span>
+            </div>
+
+            <p class="review-card__date">Februar 2024.</p>
+          </article>
+
+
+        </div><!-- /reviews-masonry -->
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         OSTAVI UTISAK
+         ================================================================ -->
+    <section class="leave-review" aria-labelledby="leave-review-title">
+      <div class="container">
+        <div class="leave-review__inner">
+
+          <!-- Tekst -->
+          <div class="leave-review__text" data-reveal>
+            <span class="section-label">Vaš glas je važan</span>
+            <h2 class="leave-review__title" id="leave-review-title">
+              Koristili ste Studio Gobo?<br />
+              <em>Podelite iskustvo.</em>
+            </h2>
+            <p class="leave-review__desc">
+              Svaka iskrena recenzija pomaže drugim fotografima i
+              klijentima da donesu pravu odluku. Ostavite utisak
+              na Google ili nam pišite direktno — hvala vam unapred.
+            </p>
+            <div class="leave-review__actions">
+              <a
+                href="https://g.page/r/studiogobo/review"
+                class="btn btn--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ostavi recenziju na Google (otvara novu karticu)"
+              >
+                Ostavi recenziju
+                <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a
+                href="mailto:info@studiogobo.rs?subject=Utisak%20o%20studiju&body=Pozdrav%2C%0A%0A%C5%BDelim%20da%20podelim%20utisak%20o%20Studio%20Gobo..."
+                class="btn btn--outline"
+                aria-label="Pošalji utisak emailom"
+              >
+                Pošalji emailom
+              </a>
+            </div>
+          </div>
+
+          <!-- Vizuelni panel -->
+          <div class="leave-review__visual" data-reveal aria-hidden="true">
+
+            <div class="leave-review__big-stars">
+              <span class="star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+            </div>
+
+            <p class="leave-review__visual-score">4.9</p>
+            <p class="leave-review__visual-sub">Prosečna ocena</p>
+            <p class="leave-review__visual-count">Zasnovano na 84 recenzije</p>
+
+            <!-- Platform linkovi -->
+            <div class="leave-review__platforms">
+              <a
+                href="https://g.page/r/studiogobo/review"
+                class="platform-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Google recenzija"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                Google
+              </a>
+              <a
+                href="https://facebook.com/studiogobo"
+                class="platform-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook recenzija"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+                Facebook
+              </a>
+              <a
+                href="mailto:info@studiogobo.rs?subject=Utisak"
+                class="platform-btn"
+                aria-label="Pošalji utisak emailom"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                Email
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer__main">
+
+        <div class="footer__brand">
+          <p class="footer__logo">Studio Gobo</p>
+          <p class="footer__tagline">
+            Profesionalni foto i video studio u Novom Sadu.
+            Vaše vizije, naš prostor — zajedno stvaramo nešto posebno.
+          </p>
+          <nav class="footer__social" aria-label="Društvene mreže">
+            <a href="https://instagram.com/studiogobo" class="footer__social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="https://facebook.com/studiogobo" class="footer__social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a href="https://linkedin.com/company/studiogobo" class="footer__social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </nav>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__col-title">Navigacija</h3>
+          <nav class="footer__links" aria-label="Footer navigacija">
+            <a href="index.html"     class="footer__link">Početna</a>
+            <a href="oprema.html"    class="footer__link">Prostor &amp; Oprema</a>
+            <a href="panorama.html"  class="footer__link">Virtualna Panorama</a>
+            <a href="portfolio.html" class="footer__link">Portfolio</a>
+            <a href="price.html"     class="footer__link">Cenovnik</a>
+            <a href="feedback.html"  class="footer__link">Utisci</a>
+            <a href="kontakt.html"   class="footer__link">Kontakt &amp; Rezervacija</a>
+          </nav>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__col-title">Radno vreme</h3>
+          <dl class="footer__hours">
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Pon – Pet</dt>
+              <dd>08:00 – 22:00</dd>
+            </div>
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Subota</dt>
+              <dd>09:00 – 20:00</dd>
+            </div>
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Nedjelja</dt>
+              <dd>Po dogovoru</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__col-title">Kontakt</h3>
+          <address class="footer__address">
+            Ulica Studenskih brigada 12<br />
+            21000 Novi Sad, Srbija<br /><br />
+            <a href="tel:+38121000000" class="footer__link">+381 21 000 000</a><br />
+            <a href="mailto:info@studiogobo.rs" class="footer__link">info@studiogobo.rs</a>
+          </address>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">
+          &copy; <span id="current-year"></span> Studio Gobo. Sva prava zadržana.
+        </p>
+        <nav class="footer__bottom-links" aria-label="Pravne stranice">
+          <a href="#" class="footer__bottom-link">Politika privatnosti</a>
+          <a href="#" class="footer__bottom-link">Uslovi korišćenja</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Studio Gobo — Prostor i oprema. Bela ciklorama, Profoto sistemi, dnevno svetlo i kreativni enterijeri na jednom mestu u Novom Sadu." />
+
+  <title>Prostor &amp; Oprema — Studio Gobo</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <style>
+    /* ====================================================
+       OPREMA.HTML — Page-specific styles
+       ==================================================== */
+
+    /* ── Page hero dekoracija ───────────────────────────── */
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: var(--container-padding);
+      width: 48px;
+      height: 2px;
+      background-color: var(--color-accent);
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-8);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      color: var(--color-text-muted);
+    }
+
+    .breadcrumb__link {
+      color: var(--color-text-muted);
+      transition: color var(--duration-base) var(--ease-default);
+    }
+
+    .breadcrumb__link:hover { color: var(--color-accent); }
+
+    .breadcrumb__sep {
+      opacity: 0.4;
+      font-size: var(--text-xs);
+    }
+
+    .breadcrumb__current {
+      color: var(--color-text-secondary);
+    }
+
+
+    /* ================================================================
+       SEKCIJA 1 — BELA CIKLORAMA & TEHNIČKI DEO
+       Split layout: tekst levo, slike desno
+       ================================================================ */
+    .cyclorama {
+      background-color: var(--color-bg-primary);
+      padding-block: var(--space-24);
+      overflow: hidden;
+    }
+
+    /* Media collage — dve slike u asimetričnom rasporedu */
+    .cyclorama__media {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto auto;
+      gap: var(--space-4);
+    }
+
+    .cyclorama__img-main {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--color-bg-card);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cyclorama__img-main img,
+    .cyclorama__img-sub img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--duration-slower) var(--ease-editorial);
+    }
+
+    .cyclorama__img-main:hover img { transform: scale(1.03); }
+
+    .cyclorama__img-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+
+    .cyclorama__img-sub {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--color-bg-card);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cyclorama__img-sub:hover img { transform: scale(1.04); }
+
+    /* Dimenzije badge */
+    .cyclorama__badge {
+      position: absolute;
+      top: var(--space-4);
+      left: var(--space-4);
+      background-color: rgba(30, 27, 24, 0.78);
+      backdrop-filter: blur(6px);
+      color: var(--color-text-inverse);
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      font-weight: var(--font-weight-medium);
+    }
+
+    .cyclorama__badge strong {
+      font-family: var(--font-serif);
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-light);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Content */
+    .cyclorama__content {}
+
+    .cyclorama__lead {
+      font-size: var(--text-base);
+      line-height: var(--leading-relaxed);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+      max-width: 520px;
+    }
+
+    /* Dimenzije grid */
+    .cyclorama__dims {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-1);
+      margin-bottom: var(--space-10);
+    }
+
+    .cyclorama__dim {
+      background-color: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-md);
+      padding: var(--space-5) var(--space-4);
+      text-align: center;
+    }
+
+    .cyclorama__dim-value {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-primary);
+      line-height: 1;
+      margin-bottom: var(--space-2);
+    }
+
+    .cyclorama__dim-label {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    /* Feature lista — Profoto rasveta */
+    .cyclorama__features {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      margin-bottom: var(--space-10);
+    }
+
+    .feature-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-light);
+      background-color: var(--color-bg-secondary);
+      transition:
+        border-color var(--duration-base) var(--ease-default),
+        background-color var(--duration-base) var(--ease-default);
+    }
+
+    .feature-row:hover {
+      border-color: var(--color-border-accent);
+      background-color: var(--color-bg-card);
+    }
+
+    .feature-row__icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      background-color: var(--color-accent-subtle);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+      margin-top: 1px;
+    }
+
+    .feature-row__icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .feature-row__body {}
+
+    .feature-row__title {
+      font-size: var(--text-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-1);
+    }
+
+    .feature-row__desc {
+      font-size: var(--text-xs);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-normal);
+    }
+
+
+    /* ================================================================
+       SEKCIJA 2 — KREATIVNI UGLOVI & DNEVNO SVETLO
+       Naizmenični split layout, suprotna pozadina
+       ================================================================ */
+    .kreativa {
+      background-color: var(--color-bg-secondary);
+      padding-block: var(--space-24);
+      border-top: 1px solid var(--color-border-light);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .kreativa__header {
+      margin-bottom: var(--space-16);
+    }
+
+    /* Grid 3 uglova — tri kartica horizontalno */
+    .kreativa__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+      margin-bottom: var(--space-16);
+    }
+
+    .ugao-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--color-bg-card);
+      border: 1px solid var(--color-border-light);
+      transition:
+        transform   var(--duration-base) var(--ease-spring),
+        box-shadow  var(--duration-base) var(--ease-default);
+    }
+
+    .ugao-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .ugao-card__img {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+    }
+
+    .ugao-card__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--duration-slower) var(--ease-editorial);
+    }
+
+    .ugao-card:hover .ugao-card__img img { transform: scale(1.05); }
+
+    .ugao-card__placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+
+    /* Različite nijanse za svaku karticu */
+    .ugao-card:nth-child(1) .ugao-card__placeholder { background: linear-gradient(160deg, #dbd5cc 0%, #c4bdb3 100%); }
+    .ugao-card:nth-child(2) .ugao-card__placeholder { background: linear-gradient(160deg, #e2ddd7 0%, #cbc5bc 100%); }
+    .ugao-card:nth-child(3) .ugao-card__placeholder { background: linear-gradient(160deg, #d5cfc6 0%, #bdb7ae 100%); }
+
+    .ugao-card__placeholder-text {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: rgba(35,33,32,0.35);
+      text-align: center;
+      padding: var(--space-4);
+    }
+
+    .ugao-card__body {
+      padding: var(--space-6);
+    }
+
+    .ugao-card__label {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-accent);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: var(--space-3);
+    }
+
+    .ugao-card__title {
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+      line-height: var(--leading-snug);
+      margin-bottom: var(--space-3);
+    }
+
+    .ugao-card__text {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+    }
+
+    /* Tagovi na kartici */
+    .ugao-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    .ugao-card__tag {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-wide);
+      color: var(--color-text-muted);
+      background-color: var(--color-bg-primary);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-full);
+      padding: 2px var(--space-3);
+    }
+
+    /* Dnevno svetlo info strip */
+    .daylight-strip {
+      background-color: var(--color-bg-primary);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8) var(--space-10);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-12);
+      align-items: center;
+    }
+
+    .daylight-strip__text {}
+
+    .daylight-strip__title {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-3);
+      line-height: var(--leading-snug);
+    }
+
+    .daylight-strip__title em {
+      font-style: italic;
+      color: var(--color-text-secondary);
+    }
+
+    .daylight-strip__desc {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+      max-width: 540px;
+    }
+
+    .daylight-strip__visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* SVG sunce ilustracija */
+    .daylight-sun {
+      width: 80px;
+      height: 80px;
+      color: var(--color-accent);
+      opacity: 0.7;
+    }
+
+    .daylight-strip__note {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+
+    /* ================================================================
+       SEKCIJA 3 — TEHNIČKA SPECIFIKACIJA
+       Tamna pozadina, tabelarni pregled opreme
+       ================================================================ */
+    .spec {
+      background-color: var(--color-bg-dark);
+      padding-block: var(--space-24);
+      color: var(--color-text-inverse);
+    }
+
+    .spec__header {
+      text-align: center;
+      margin-bottom: var(--space-16);
+    }
+
+    .spec__intro {
+      font-size: var(--text-base);
+      color: rgba(250,249,246,0.55);
+      max-width: 540px;
+      margin-inline: auto;
+      margin-top: var(--space-4);
+      line-height: var(--leading-relaxed);
+    }
+
+    /* Grid dve kolone za kategorije opreme */
+    .spec__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-5);
+    }
+
+    /* Kartica jedne kategorije opreme */
+    .spec-category {
+      background-color: rgba(250,249,246,0.03);
+      border: 1px solid rgba(250,249,246,0.07);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      transition:
+        background-color var(--duration-base) var(--ease-default),
+        border-color var(--duration-base) var(--ease-default);
+    }
+
+    .spec-category:hover {
+      background-color: rgba(250,249,246,0.055);
+      border-color: rgba(101, 94, 85, 0.3);
+    }
+
+    .spec-category__header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid rgba(250,249,246,0.07);
+    }
+
+    .spec-category__icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      background-color: rgba(101, 94, 85, 0.18);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent-light);
+    }
+
+    .spec-category__icon svg { width: 20px; height: 20px; }
+
+    .spec-category__name {
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-inverse);
+      margin-bottom: 2px;
+    }
+
+    .spec-category__count {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: rgba(250,249,246,0.3);
+    }
+
+    /* Tabela opreme unutar kategorije */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .spec-table__row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-4);
+      align-items: baseline;
+      padding-block: var(--space-3);
+      border-bottom: 1px solid rgba(250,249,246,0.05);
+    }
+
+    .spec-table__row:last-child { border-bottom: none; }
+
+    .spec-table__name {
+      font-size: var(--text-sm);
+      color: rgba(250,249,246,0.75);
+      line-height: var(--leading-normal);
+    }
+
+    .spec-table__name strong {
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-inverse);
+    }
+
+    .spec-table__qty {
+      font-size: var(--text-xs);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--tracking-wide);
+      color: var(--color-accent-light);
+      white-space: nowrap;
+      background-color: rgba(101,94,85,0.15);
+      border-radius: var(--radius-full);
+      padding: 2px var(--space-3);
+      text-align: center;
+    }
+
+    /* Napomena pri dnu sekcije */
+    .spec__note {
+      margin-top: var(--space-10);
+      text-align: center;
+      font-size: var(--text-sm);
+      color: rgba(250,249,246,0.35);
+      line-height: var(--leading-relaxed);
+    }
+
+    .spec__note a {
+      color: var(--color-accent-light);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color var(--duration-base) var(--ease-default);
+    }
+
+    .spec__note a:hover { color: var(--color-text-inverse); }
+
+
+    /* ================================================================
+       CTA STRIP — pre footera
+       ================================================================ */
+    .oprema-cta {
+      background-color: var(--color-bg-secondary);
+      border-top: 1px solid var(--color-border-light);
+      padding-block: var(--space-16);
+    }
+
+    .oprema-cta__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-10);
+      flex-wrap: wrap;
+    }
+
+    .oprema-cta__text {}
+
+    .oprema-cta__title {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-light);
+      color: var(--color-text-primary);
+      line-height: var(--leading-snug);
+      margin-bottom: var(--space-2);
+    }
+
+    .oprema-cta__title em {
+      font-style: italic;
+      color: var(--color-text-secondary);
+    }
+
+    .oprema-cta__sub {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+      max-width: 480px;
+    }
+
+    .oprema-cta__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+
+    /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .cyclorama__dims     { grid-template-columns: repeat(3, 1fr); }
+      .kreativa__grid      { grid-template-columns: 1fr 1fr; }
+      .kreativa__grid .ugao-card:last-child { grid-column: span 2; }
+      .spec__grid          { grid-template-columns: 1fr; }
+      .daylight-strip      { grid-template-columns: 1fr; gap: var(--space-6); }
+      .daylight-strip__visual { flex-direction: row; justify-content: flex-start; }
+    }
+
+    @media (max-width: 768px) {
+      .kreativa__grid      { grid-template-columns: 1fr; }
+      .kreativa__grid .ugao-card:last-child { grid-column: span 1; }
+      .cyclorama__dims     { grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+      .cyclorama__dim      { padding: var(--space-4) var(--space-3); }
+      .oprema-cta__inner   { flex-direction: column; align-items: flex-start; }
+      .cyclorama__img-row  { grid-template-columns: 1fr; }
+    }
+
+    /* Screen-reader only */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================================
+       NAVIGATION
+       ================================================================ -->
+  <header class="nav nav--solid" id="main-nav" role="banner">
+    <div class="container">
+      <div class="nav__inner">
+
+        <a href="index.html" class="nav__logo" aria-label="Studio Gobo — Naslovna strana">
+          <span class="nav__logo-name">Studio Gobo</span>
+          <span class="nav__logo-tagline">Foto &amp; Video Studio</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Glavna navigacija">
+          <a href="index.html"     class="nav__link">Početna</a>
+          <a href="oprema.html"    class="nav__link nav__link--active" aria-current="page">Prostor &amp; Oprema</a>
+          <a href="panorama.html"  class="nav__link">Panorama</a>
+          <a href="portfolio.html" class="nav__link">Portfolio</a>
+          <a href="price.html"     class="nav__link">Cenovnik</a>
+          <a href="feedback.html"  class="nav__link">Utisci</a>
+          <a href="kontakt.html"   class="nav__link">Kontakt</a>
+          <a href="kontakt.html#rezervacija" class="btn btn--nav nav__cta">Rezerviši Studio</a>
+        </nav>
+
+        <button class="nav__toggle" id="nav-toggle" aria-label="Otvori meni" aria-expanded="false">
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+
+  <main id="main-content">
+
+    <!-- ================================================================
+         PAGE HERO
+         ================================================================ -->
+    <section class="page-hero" aria-labelledby="oprema-page-title">
+      <div class="container">
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" aria-label="Putanja">
+          <a href="index.html" class="breadcrumb__link">Početna</a>
+          <span class="breadcrumb__sep" aria-hidden="true">›</span>
+          <span class="breadcrumb__current" aria-current="page">Prostor &amp; Oprema</span>
+        </nav>
+
+        <p class="page-hero__label">Studio Gobo</p>
+
+        <h1 class="page-hero__title" id="oprema-page-title">
+          Prostor &amp; Oprema
+        </h1>
+
+        <p class="page-hero__subtitle">
+          Više od 320 m² tehničke perfekcije i kreativne raznolikosti.
+          Od profesionalne Profoto rasvete i bele ciklorame do vintage
+          enterijera i mekog dnevnog svetla — sve što svaki projekat zahteva
+          već se nalazi ovde.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         SEKCIJA 1: BELA CIKLORAMA & TEHNIČKI DEO
+         ================================================================ -->
+    <section class="cyclorama section" aria-labelledby="cyclorama-title">
+      <div class="container">
+        <div class="split" style="gap: var(--space-20);">
+
+          <!-- Levo: Sadržaj -->
+          <div class="cyclorama__content" data-reveal>
+
+            <span class="section-label">Sekcija 01</span>
+            <h2 class="section-title" id="cyclorama-title">
+              Bela Ciklorama<br /><em>&amp; Tehnički Deo</em>
+            </h2>
+
+            <p class="cyclorama__lead">
+              Srce svakog profesionalnog foto studija — naša bela ciklorama
+              pruža beskonačan, beskrajni beli horizont koji eliminiše sve
+              smetnje i stavlja fokus isključivo na subjekat.
+              Idealna za modne editorijale, produkt fotografiju i video produkciju.
+            </p>
+
+            <!-- Dimenzije -->
+            <div class="cyclorama__dims" aria-label="Dimenzije ciklorame">
+              <div class="cyclorama__dim">
+                <p class="cyclorama__dim-value">12 m</p>
+                <p class="cyclorama__dim-label">Dubina</p>
+              </div>
+              <div class="cyclorama__dim">
+                <p class="cyclorama__dim-value">7 m</p>
+                <p class="cyclorama__dim-label">Širina</p>
+              </div>
+              <div class="cyclorama__dim">
+                <p class="cyclorama__dim-value">4 m</p>
+                <p class="cyclorama__dim-label">Visina</p>
+              </div>
+            </div>
+
+            <!-- Rasveta feature lista -->
+            <div class="cyclorama__features" role="list" aria-label="Rasvetna oprema">
+
+              <div class="feature-row" role="listitem" data-reveal>
+                <div class="feature-row__icon" aria-hidden="true">
+                  <!-- Flash ikonica -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H13L13 2z" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="feature-row__body">
+                  <p class="feature-row__title">Profoto B10+ — Studijsko Bljeskalište</p>
+                  <p class="feature-row__desc">
+                    500 Ws monoblokovi, baterijsko napajanje, HSS podrška do 1/8000s.
+                    Uz Profoto Connect kompatibilnost za bežično okidanje.
+                  </p>
+                </div>
+              </div>
+
+              <div class="feature-row" role="listitem" data-reveal>
+                <div class="feature-row__icon" aria-hidden="true">
+                  <!-- Panel ikonica -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <path d="M8 21h8M12 17v4"/>
+                  </svg>
+                </div>
+                <div class="feature-row__body">
+                  <p class="feature-row__title">Aputure 600d Pro — LED Stalni Paneli</p>
+                  <p class="feature-row__desc">
+                    600W dnevno svetlo (5500K), CRI 96+, tihi fanovi.
+                    Savršeni za video produkciju, interviews i bilo kakvo
+                    snimanje bez bljeskanja.
+                  </p>
+                </div>
+              </div>
+
+              <div class="feature-row" role="listitem" data-reveal>
+                <div class="feature-row__icon" aria-hidden="true">
+                  <!-- Modifier ikonica -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 3v18M3 12h18"/>
+                    <path d="M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+                  </svg>
+                </div>
+                <div class="feature-row__body">
+                  <p class="feature-row__title">Kompletan Set Modifikatora</p>
+                  <p class="feature-row__desc">
+                    Oktaboksi (60cm–200cm), softboksi, beauty dish, snoot, reflektori,
+                    honeycomb grid i reflektujući kišobrani za potpunu kontrolu svetla.
+                  </p>
+                </div>
+              </div>
+
+              <div class="feature-row" role="listitem" data-reveal>
+                <div class="feature-row__icon" aria-hidden="true">
+                  <!-- Trigger ikonica -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M2 12h3M19 12h3M12 2v3M12 19v3"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+                  </svg>
+                </div>
+                <div class="feature-row__body">
+                  <p class="feature-row__title">Bežično Okidanje &amp; Sinhronizacija</p>
+                  <p class="feature-row__desc">
+                    Profoto Air Remote TTL-C/N, PocketWizard Plus X i
+                    Godox X2T — kompatibilni sa Canon, Nikon, Sony i Fujifilm.
+                  </p>
+                </div>
+              </div>
+
+            </div><!-- /features -->
+
+          </div>
+
+          <!-- Desno: Foto kolaž -->
+          <div class="cyclorama__media" data-reveal>
+            <figure class="cyclorama__img-main">
+              <div class="img-placeholder" style="aspect-ratio:4/3;">
+                <span class="img-placeholder__text">Bela ciklorama<br />Profoto rasveta</span>
+              </div>
+              <!--
+              <img
+                src="assets/placeholders/ciklorama-main.jpg"
+                alt="Bela ciklorama studija Studio Gobo sa postavljenom Profoto rasvetom"
+                loading="lazy"
+              />
+              -->
+              <div class="cyclorama__badge" aria-label="Dimenzija ciklorame">
+                <strong>320 m²</strong>
+                Ukupna površina
+              </div>
+            </figure>
+
+            <div class="cyclorama__img-row">
+              <figure class="cyclorama__img-sub">
+                <div class="img-placeholder" style="aspect-ratio:4/3; background:linear-gradient(135deg,#dbd5cc,#c8c2b8);">
+                  <span class="img-placeholder__text">Profoto B10+</span>
+                </div>
+                <!--
+                <img
+                  src="assets/placeholders/profoto-b10.jpg"
+                  alt="Profoto B10+ monoblok sa softboksom"
+                  loading="lazy"
+                />
+                -->
+              </figure>
+              <figure class="cyclorama__img-sub">
+                <div class="img-placeholder" style="aspect-ratio:4/3; background:linear-gradient(135deg,#e2ddd7,#d0cac2);">
+                  <span class="img-placeholder__text">Modifikatori svetla</span>
+                </div>
+                <!--
+                <img
+                  src="assets/placeholders/modifikatori.jpg"
+                  alt="Set modifikatora za studio rasvetu"
+                  loading="lazy"
+                />
+                -->
+              </figure>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         SEKCIJA 2: KREATIVNI UGLOVI & DNEVNO SVETLO
+         ================================================================ -->
+    <section class="kreativa" aria-labelledby="kreativa-title">
+      <div class="container">
+
+        <header class="kreativa__header section-header" data-reveal>
+          <span class="section-label">Sekcija 02</span>
+          <h2 class="section-title" id="kreativa-title">
+            Kreativni Uglovi<br /><em>&amp; Dnevno Svetlo</em>
+          </h2>
+          <p class="section-subtitle">
+            Naš studio je osmišljen kao kreativna paleta — svaki kutak nosi
+            drugačiju atmosferu, drugačiji karakter. Ne morate da tražite
+            različite lokacije. Sve je ovde.
+          </p>
+        </header>
+
+        <!-- 3 Ugla/Ambienta -->
+        <div class="kreativa__grid" role="list" aria-label="Ambijenti studija">
+
+          <!-- Ugao 1: Vintage -->
+          <article class="ugao-card reveal" role="listitem">
+            <div class="ugao-card__img">
+              <div class="ugao-card__placeholder">
+                <span class="ugao-card__placeholder-text">Vintage ambijet<br />Drvene grede</span>
+              </div>
+              <!--
+              <img
+                src="assets/placeholders/vintage-ambijet.jpg"
+                alt="Vintage enterijer u Studio Gobo sa drvenim gredama"
+                loading="lazy"
+              />
+              -->
+            </div>
+            <div class="ugao-card__body">
+              <p class="ugao-card__label">Ambijet 01</p>
+              <h3 class="ugao-card__title">Vintage & Drvene Grede</h3>
+              <p class="ugao-card__text">
+                Toplina hrastovog drveta, patinirani metalni akcenti i
+                meki tekstil stvaraju intimnu, filmsku atmosferu.
+                Idealno za portreti, lookbook-ove i lifestyle sadržaj.
+              </p>
+              <div class="ugao-card__tags" aria-label="Prikladno za">
+                <span class="ugao-card__tag">Portreti</span>
+                <span class="ugao-card__tag">Lookbook</span>
+                <span class="ugao-card__tag">Lifestyle</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ugao 2: Industrijski -->
+          <article class="ugao-card reveal" role="listitem">
+            <div class="ugao-card__img">
+              <div class="ugao-card__placeholder">
+                <span class="ugao-card__placeholder-text">Industrijski ugao<br />Beton i čelik</span>
+              </div>
+              <!--
+              <img
+                src="assets/placeholders/industrijski.jpg"
+                alt="Industrijski enterijer sa betonom i čelikom"
+                loading="lazy"
+              />
+              -->
+            </div>
+            <div class="ugao-card__body">
+              <p class="ugao-card__label">Ambijet 02</p>
+              <h3 class="ugao-card__title">Industrijski — Beton &amp; Čelik</h3>
+              <p class="ugao-card__text">
+                Sirove betonske površine, eksponirna cigla i čelični
+                detalji daju brutalni, urbani karakter. Savršen za
+                modne editorijale koji traže edge i kontrast.
+              </p>
+              <div class="ugao-card__tags" aria-label="Prikladno za">
+                <span class="ugao-card__tag">Moda</span>
+                <span class="ugao-card__tag">Muzika</span>
+                <span class="ugao-card__tag">Urbano</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ugao 3: Elegantni salon -->
+          <article class="ugao-card reveal" role="listitem">
+            <div class="ugao-card__img">
+              <div class="ugao-card__placeholder">
+                <span class="ugao-card__placeholder-text">Elegantni salon<br />Tapaciran nameštaj</span>
+              </div>
+              <!--
+              <img
+                src="assets/placeholders/salon.jpg"
+                alt="Elegantni salon sa tapaciranim nameštajem"
+                loading="lazy"
+              />
+              -->
+            </div>
+            <div class="ugao-card__body">
+              <p class="ugao-card__label">Ambijet 03</p>
+              <h3 class="ugao-card__title">Elegantni Salon</h3>
+              <p class="ugao-card__text">
+                Tapaciran barokni nameštaj, svileni jastuci i ogledala
+                sa zlatnim okvirom. Luksuzna estetika za kampanje
+                nakita, parfema i haute couture.
+              </p>
+              <div class="ugao-card__tags" aria-label="Prikladno za">
+                <span class="ugao-card__tag">Luksuz</span>
+                <span class="ugao-card__tag">Nakit</span>
+                <span class="ugao-card__tag">Haute couture</span>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /kreativa__grid -->
+
+        <!-- Dnevno svetlo strip -->
+        <div class="daylight-strip" data-reveal aria-labelledby="daylight-title">
+
+          <div class="daylight-strip__text">
+            <h3 class="daylight-strip__title" id="daylight-title">
+              Prirodno dnevno svetlo —<br />
+              <em>vaš besplatni softbox</em>
+            </h3>
+            <p class="daylight-strip__desc">
+              Studio Gobo ima plafonske prozore i staklenike koji donose
+              do 6 sati direktnog sjevernog dnevnog svetla. Meko, ravnomerno,
+              bez tvrdih senki — ono što svaki fotograf priželjkuje
+              a retko gde pronalazi. Orijentacija severna, bez direktnog
+              sunca — idealno za portrete i umetničku fotografiju.
+            </p>
+          </div>
+
+          <div class="daylight-strip__visual" aria-hidden="true">
+            <!-- SVG sunce -->
+            <svg class="daylight-sun" viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="18" stroke="currentColor" stroke-width="2" fill="rgba(101,94,85,0.12)"/>
+              <!-- Zraci -->
+              <line x1="40" y1="8"  x2="40" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="40" y1="64" x2="40" y2="72" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="8"  y1="40" x2="16" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="64" y1="40" x2="72" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="17.4" y1="17.4" x2="23.1" y2="23.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="56.9" y1="56.9" x2="62.6" y2="62.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="62.6" y1="17.4" x2="56.9" y2="23.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="23.1" y1="56.9" x2="17.4" y2="62.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <p class="daylight-strip__note">Severna ekspozicija<br />Meko difuzno svetlo</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         SEKCIJA 3: TEHNIČKA SPECIFIKACIJA
+         ================================================================ -->
+    <section class="spec" aria-labelledby="spec-title">
+      <div class="container">
+
+        <header class="spec__header" data-reveal>
+          <span class="section-label" style="color:var(--color-accent-light);">Sekcija 03</span>
+          <h2 class="section-title section-title--inverse" id="spec-title">
+            Tehnička Specifikacija
+          </h2>
+          <p class="spec__intro">
+            Kompletna lista opreme dostupne svim zakupcima studija.
+            Sva rasveta, stativa i modifikatori su uključeni u cenu zakupa.
+            Tela i objektivi se zakupljuju posebno.
+          </p>
+        </header>
+
+        <div class="spec__grid">
+
+          <!-- ── Foto tela ────────────────────────────────── -->
+          <div class="spec-category reveal">
+            <div class="spec-category__header">
+              <div class="spec-category__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+              </div>
+              <div>
+                <p class="spec-category__name">Foto Tela</p>
+                <p class="spec-category__count">5 modela dostupno</p>
+              </div>
+            </div>
+
+            <div class="spec-table" role="table" aria-label="Lista foto tela">
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Sony A7 IV</strong> — Full Frame Mirrorless</p>
+                <span class="spec-table__qty" role="cell">×2</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Sony A7R V</strong> — 61MP High Resolution</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Canon EOS R5</strong> — 8K Video, Full Frame</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Fujifilm GFX 50S II</strong> — Medium Format 51MP</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>DJI Ronin 4D</strong> — Cinema kamera za video</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Objektivi ───────────────────────────────── -->
+          <div class="spec-category reveal">
+            <div class="spec-category__header">
+              <div class="spec-category__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <div>
+                <p class="spec-category__name">Objektivi</p>
+                <p class="spec-category__count">8 objektiva dostupno</p>
+              </div>
+            </div>
+
+            <div class="spec-table" role="table" aria-label="Lista objektiva">
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Sony 85mm f/1.4 GM</strong> — Portretni majstor</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Sony 24–70mm f/2.8 GM II</strong> — Svestrani zoom</p>
+                <span class="spec-table__qty" role="cell">×2</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Sony 70–200mm f/2.8 GM II</strong> — Telephoto</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Sony 35mm f/1.4 Distagon</strong> — Environmental</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Canon RF 50mm f/1.2L</strong> — Kino portret</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Sigma 105mm f/2.8 DG Macro</strong> — Detalji</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Fujinon GF 110mm f/2</strong> — Medium format</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Laowa 24mm f/14 Probe</strong> — Makro specijalitet</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Rasveta ─────────────────────────────────── -->
+          <div class="spec-category reveal">
+            <div class="spec-category__header">
+              <div class="spec-category__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                  <circle cx="12" cy="12" r="5"/>
+                </svg>
+              </div>
+              <div>
+                <p class="spec-category__name">Rasveta</p>
+                <p class="spec-category__count">12 rasvetnih tela</p>
+              </div>
+            </div>
+
+            <div class="spec-table" role="table" aria-label="Lista rasvetne opreme">
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Profoto B10+ Plus</strong> — 500Ws, HSS, TTL</p>
+                <span class="spec-table__qty" role="cell">×4</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Profoto D2</strong> — 500Ws studijsko bljeskalište</p>
+                <span class="spec-table__qty" role="cell">×2</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Aputure LS 600d Pro</strong> — LED daylight 5500K</p>
+                <span class="spec-table__qty" role="cell">×2</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Aputure MC Pro RGB</strong> — Kompaktni LED panel</p>
+                <span class="spec-table__qty" role="cell">×4</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Modifikatori ────────────────────────────── -->
+          <div class="spec-category reveal">
+            <div class="spec-category__header">
+              <div class="spec-category__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 3a9 9 0 1 0 0 18A9 9 0 0 0 12 3z"/>
+                  <path d="M12 3c-2 4-2 10 0 18M12 3c2 4 2 10 0 18"/>
+                  <path d="M3 12h18"/>
+                </svg>
+              </div>
+              <div>
+                <p class="spec-category__name">Modifikatori Svetla</p>
+                <p class="spec-category__count">14 vrsta dostupno</p>
+              </div>
+            </div>
+
+            <div class="spec-table" role="table" aria-label="Lista modifikatora">
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Profoto Softbox RFi</strong> — 60×90, 90×120, 60 oktagona</p>
+                <span class="spec-table__qty" role="cell">×5</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Profoto Octabox</strong> — 150cm i 200cm XL</p>
+                <span class="spec-table__qty" role="cell">×2</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Beauty Dish</strong> — Beli i srebrni, 55cm</p>
+                <span class="spec-table__qty" role="cell">×2</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Snoot &amp; Grid Set</strong> — Za kontrolisane snopove</p>
+                <span class="spec-table__qty" role="cell">×3</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Reflektori 5-u-1</strong> — 110cm i 150cm</p>
+                <span class="spec-table__qty" role="cell">×4</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>V-flat Foam Boards</strong> — Beli/crni, 120×180cm</p>
+                <span class="spec-table__qty" role="cell">×6</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Stativa i nosači ───────────────────────── -->
+          <div class="spec-category reveal">
+            <div class="spec-category__header">
+              <div class="spec-category__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <line x1="12" y1="2" x2="12" y2="10"/>
+                  <path d="M7 10h10l2 10H5l2-10z"/>
+                  <line x1="12" y1="10" x2="7" y2="20"/>
+                  <line x1="12" y1="10" x2="17" y2="20"/>
+                </svg>
+              </div>
+              <div>
+                <p class="spec-category__name">Stativa &amp; Nosači</p>
+                <p class="spec-category__count">20+ komada</p>
+              </div>
+            </div>
+
+            <div class="spec-table" role="table" aria-label="Lista stativa i nosača">
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Manfrotto 055XPRO3</strong> — Foto stativ sa kuglom</p>
+                <span class="spec-table__qty" role="cell">×4</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Avenger D600</strong> — Teški svetlosni stativ, 3.3m</p>
+                <span class="spec-table__qty" role="cell">×6</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>C-stand Century</strong> — Nosač bum ruke, 2.4m</p>
+                <span class="spec-table__qty" role="cell">×4</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>DJI Ronin RS3 Pro</strong> — Gimbal stabilizator</p>
+                <span class="spec-table__qty" role="cell">×2</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Manfrotto Slider</strong> — 60cm i 100cm video slider</p>
+                <span class="spec-table__qty" role="cell">×2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Studio prateća oprema ──────────────────── -->
+          <div class="spec-category reveal">
+            <div class="spec-category__header">
+              <div class="spec-category__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2" y="7" width="20" height="15" rx="2"/>
+                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                  <line x1="12" y1="12" x2="12" y2="16"/>
+                  <line x1="10" y1="14" x2="14" y2="14"/>
+                </svg>
+              </div>
+              <div>
+                <p class="spec-category__name">Prateća Oprema &amp; Prostor</p>
+                <p class="spec-category__count">Sve uključeno</p>
+              </div>
+            </div>
+
+            <div class="spec-table" role="table" aria-label="Prateća oprema i sadržaj prostora">
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Garderober</strong> — Privatna kabina, ogledalo, vešalice</p>
+                <span class="spec-table__qty" role="cell">✓</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Šminkernica</strong> — Stol, ogledalo sa rasveto, LED trak</p>
+                <span class="spec-table__qty" role="cell">✓</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>MacBook Pro</strong> — Tethered shooting via Capture One</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>BenQ Monitor</strong> — 27" kalibrisani ekran (sRGB 100%)</p>
+                <span class="spec-table__qty" role="cell">×1</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Bluetooth Zvučnici</strong> — Sonos Era 100 stereo par</p>
+                <span class="spec-table__qty" role="cell">×2</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>WiFi 6</strong> — 500 Mbps, lozinka na ulazu</p>
+                <span class="spec-table__qty" role="cell">✓</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Klima uređaj</strong> — Inverter, hlađenje i grejanje</p>
+                <span class="spec-table__qty" role="cell">✓</span>
+              </div>
+              <div class="spec-table__row" role="row">
+                <p class="spec-table__name" role="cell"><strong>Parking</strong> — 4 mesta ispred objekta, besplatno</p>
+                <span class="spec-table__qty" role="cell">✓</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /spec__grid -->
+
+        <p class="spec__note">
+          Lista se kontinuirano ažurira. Za potvrdu dostupnosti specifičnih modela
+          ili pitanja o dodatnoj opremi —
+          <a href="kontakt.html">kontaktirajte nas direktno</a>.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         CTA STRIP — pre footera
+         ================================================================ -->
+    <section class="oprema-cta" aria-labelledby="oprema-cta-title">
+      <div class="container">
+        <div class="oprema-cta__inner">
+
+          <div class="oprema-cta__text" data-reveal>
+            <h2 class="oprema-cta__title" id="oprema-cta-title">
+              Imate sve što vam treba.<br />
+              <em>Provjerite šta to košta.</em>
+            </h2>
+            <p class="oprema-cta__sub">
+              Naši paketi pokrivaju sve — od kratke dvosatne sesije
+              do pune celodnevne produkcije sa timom. Transparentne
+              cene, bez skrivenih troškova.
+            </p>
+          </div>
+
+          <div class="oprema-cta__actions">
+            <a href="price.html" class="btn btn--primary">
+              Pogledaj Cene Zakupa
+              <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="kontakt.html#rezervacija" class="btn btn--outline">
+              Rezerviši Studio
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer__main">
+
+        <div class="footer__brand">
+          <p class="footer__logo">Studio Gobo</p>
+          <p class="footer__tagline">
+            Profesionalni foto i video studio u Novom Sadu.
+            Vaše vizije, naš prostor — zajedno stvaramo nešto posebno.
+          </p>
+          <nav class="footer__social" aria-label="Društvene mreže">
+            <a href="#" class="footer__social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+              </svg>
+            </a>
+          </nav>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__col-title">Navigacija</h3>
+          <nav class="footer__links" aria-label="Footer navigacija">
+            <a href="index.html"     class="footer__link">Početna</a>
+            <a href="oprema.html"    class="footer__link">Prostor &amp; Oprema</a>
+            <a href="panorama.html"  class="footer__link">Virtualna Panorama</a>
+            <a href="portfolio.html" class="footer__link">Portfolio</a>
+            <a href="price.html"     class="footer__link">Cenovnik</a>
+            <a href="feedback.html"  class="footer__link">Utisci</a>
+            <a href="kontakt.html"   class="footer__link">Kontakt &amp; Rezervacija</a>
+          </nav>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__col-title">Radno vreme</h3>
+          <dl class="footer__hours">
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Pon – Pet</dt>
+              <dd>08:00 – 22:00</dd>
+            </div>
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Subota</dt>
+              <dd>09:00 – 20:00</dd>
+            </div>
+            <div class="footer__hours-row">
+              <dt class="footer__hours-day">Nedjelja</dt>
+              <dd>Po dogovoru</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__col-title">Kontakt</h3>
+          <address class="footer__address">
+            Ulica Studenskih brigada 12<br />
+            21000 Novi Sad, Srbija<br /><br />
+            <a href="tel:+38121000000" class="footer__link">+381 21 000 000</a><br />
+            <a href="mailto:info@studiogobo.rs" class="footer__link">info@studiogobo.rs</a>
+          </address>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">
+          &copy; <span id="current-year"></span> Studio Gobo. Sva prava zadržana.
+        </p>
+        <nav class="footer__bottom-links" aria-label="Pravne stranice">
+          <a href="#" class="footer__bottom-link">Politika privatnosti</a>
+          <a href="#" class="footer__bottom-link">Uslovi korišćenja</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       JAVASCRIPT
+       ================================================================ -->
+  <script src="js/main.js"></script>
+  <script>
+    /* ── Nav: inner pages imaju nav--solid, ne trebaju scrolled logiku ── */
+    /* main.js već radi sve ostalo: footer year, scroll reveal, active link */
+  </script>
+
+</body>
+</html>
